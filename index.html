@@ -271,29 +271,63 @@ section{padding:100px 5vw;position:relative;z-index:1}
 .stat-label{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:10px}
 .stat-desc{font-size:.72rem;color:var(--text-muted);line-height:1.7}
 
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .case{border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.90));
   backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 4px 24px rgba(0,0,0,.03);transition:all .6s var(--ease-out)}
-.case:hover{transform:translateY(-10px);box-shadow:0 24px 56px rgba(0,0,0,.07)}
-.case-img{height:210px;overflow:hidden;position:relative}
-.case-img-bg{width:100%;height:135%;position:absolute;top:-17%;
-  background-color:var(--bg-alt);background-size:cover;background-position:center;
-  transition:transform 1s var(--ease-out)}
-.case:hover .case-img-bg{transform:scale(1.08)}
-.case:nth-child(1) .case-img-bg{background-image:linear-gradient(135deg,#d4e4f0,#b8cee0)}
-.case:nth-child(2) .case-img-bg{background-image:linear-gradient(135deg,#f0e4d0,#e0d4c0)}
-.case:nth-child(3) .case-img-bg{background-image:linear-gradient(135deg,#e0d4e8,#d0c4d8)}
-.case:nth-child(4) .case-img-bg{background-image:linear-gradient(135deg,#d0e8e0,#c0d8d0)}
-.case-body{padding:30px 34px}
-.case-tag{display:inline-block;font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;font-weight:600;margin-bottom:12px;padding:5px 16px;border-radius:100px}
-.case:nth-child(1) .case-tag{background:rgba(91,155,213,.08);color:var(--prism-b)}
-.case:nth-child(2) .case-tag{background:rgba(232,168,76,.08);color:var(--prism-a)}
-.case:nth-child(3) .case-tag{background:rgba(217,112,112,.08);color:var(--prism-r)}
-.case:nth-child(4) .case-tag{background:rgba(77,171,148,.08);color:var(--prism-t)}
-.case-title{font-size:.95rem;font-weight:700;line-height:1.65;margin-bottom:10px}
-.case-desc{font-size:.78rem;color:var(--text-muted);line-height:1.95}
+  box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .6s var(--ease-out)}
+.case:hover{transform:translateY(-10px);box-shadow:0 24px 56px rgba(0,0,0,.08)}
+.case-visual{height:250px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.case-visual::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;
+  background:linear-gradient(to top,rgba(255,255,255,.97),transparent);pointer-events:none;z-index:4}
+.case-logo{position:relative;z-index:3;max-height:120px;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 20px rgba(0,0,0,.4));transition:transform .6s var(--ease-out)}
+.case:hover .case-logo{transform:scale(1.06)}
+/* AppBank logo is very narrow (314x39) — special sizing */
+.case--appbank .case-logo{max-height:60px;max-width:55%;filter:drop-shadow(0 2px 12px rgba(0,0,0,.15))}
+/* AIK logo needs white-bg handling since it's a jpg */
+.case--aik .case-logo{max-height:100px;max-width:50%;border-radius:12px;filter:drop-shadow(0 4px 24px rgba(0,0,0,.3))}
+.case-brand-badge{position:absolute;top:16px;right:16px;z-index:5;
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;font-weight:700;
+  padding:5px 14px;border-radius:100px;backdrop-filter:blur(12px)}
+.case-kpi{position:absolute;bottom:16px;left:18px;z-index:5;display:flex;gap:16px}
+.case-kpi-item{text-align:center}
+.case-kpi-num{font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.case-kpi-label{font-size:.46rem;letter-spacing:.06em;opacity:.85;margin-top:2px}
+/* Card 1: Sapporo Beer – Black & Gold (official) */
+.case--sapporo .case-visual{background:#0a0a0a}
+.case--sapporo .case-brand-badge{background:rgba(254,202,10,.18);color:#FECA0A;border:1px solid rgba(254,202,10,.35)}
+.case--sapporo .case-kpi-num{color:#FECA0A}
+.case--sapporo .case-kpi-label{color:rgba(255,255,255,.6)}
+.case--sapporo .case-visual::after{background:linear-gradient(to top,rgba(255,255,255,.97),transparent 80%,transparent)}
+/* Card 2: 俺の株式会社 – Black & White (official) */
+.case--oreno .case-visual{background:#0a0a0a}
+.case--oreno .case-brand-badge{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2)}
+.case--oreno .case-kpi-num{color:rgba(255,255,255,.9)}
+.case--oreno .case-kpi-label{color:rgba(255,255,255,.55)}
+.case--oreno .case-visual::after{background:linear-gradient(to top,rgba(255,255,255,.97),transparent 80%,transparent)}
+/* Card 3: AppBank – White & Colorful (official) */
+.case--appbank .case-visual{background:#ffffff;border-bottom:1px solid rgba(0,0,0,.06)}
+.case--appbank .case-brand-badge{background:rgba(33,150,243,.1);color:#2196F3;border:1px solid rgba(33,150,243,.25)}
+.case--appbank .case-kpi-num{color:#333}
+.case--appbank .case-kpi-label{color:rgba(0,0,0,.5)}
+.case--appbank .case-visual::after{background:linear-gradient(to top,rgba(255,255,255,.97),transparent 80%,transparent)}
+/* Card 4: AIK – Green & Professional */
+.case--aik .case-visual{background:linear-gradient(145deg,#0f1f0a,#1a3012)}
+.case--aik .case-brand-badge{background:rgba(107,175,61,.15);color:#6BAF3D;border:1px solid rgba(107,175,61,.3)}
+.case--aik .case-kpi-num{color:#6BAF3D}
+.case--aik .case-kpi-label{color:rgba(255,255,255,.65)}
+.case--aik .case-visual::after{background:linear-gradient(to top,rgba(255,255,255,.96),transparent 70%,transparent)}
+.case-body{padding:28px 32px}
+.case-role{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;font-weight:600;margin-bottom:10px;padding:5px 16px;border-radius:100px}
+.case--sapporo .case-role{background:rgba(254,202,10,.08);color:#b8940a}
+.case--oreno .case-role{background:rgba(90,18,37,.08);color:#5a1225}
+.case--appbank .case-role{background:rgba(139,108,192,.08);color:var(--prism-v)}
+.case--aik .case-role{background:rgba(107,175,61,.08);color:#6BAF3D}
+.case-title{font-size:.92rem;font-weight:700;line-height:1.65;margin-bottom:10px}
+.case-desc{font-size:.76rem;color:var(--text-muted);line-height:1.95}
+.case-highlights{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.case-hl{font-size:.56rem;padding:3px 10px;border-radius:100px;font-weight:500;
+  background:rgba(0,0,0,.03);color:var(--text-sub);border:1px solid rgba(0,0,0,.04)}
 
 /* ===== DIFFERENCE ===== */
 .diff-wrap{max-width:840px;margin:0 auto;border-radius:var(--radius);overflow:hidden;
@@ -631,10 +665,85 @@ section{padding:100px 5vw;position:relative;z-index:1}
     <div class="stat rv rv-d2"><div class="stat-num">700<span style="font-size:.5em">名+</span></div><div class="stat-label">累計採用実績</div><div class="stat-desc">AIK Human Resources ボードメンバーとして<br>採用・教育を統括。企業の採用代行まで一気通貫で支援。</div></div>
   </div>
   <div class="cases">
-    <div class="case rv"><div class="case-img rv-clip"><div class="case-img-bg"></div></div><div class="case-body"><span class="case-tag">FLAGSHIP PROJECT</span><h3 class="case-title">サッポロビール直営『サッポロ生ビール黒ラベル THE BAR』運営責任者</h3><p class="case-desc">品質管理、スタッフ教育、販促・イベント企画、SNS／オウンドメディア運営を統括。コロナ禍以降も来店者数を伸ばし、2025年8月に月間1万人を達成。</p></div></div>
-    <div class="case rv rv-d1"><div class="case-img rv-clip"><div class="case-img-bg"></div></div><div class="case-body"><span class="case-tag">STORE LAUNCH</span><h3 class="case-title">俺の株式会社：新規立ち上げ／店長・ソムリエ</h3><p class="case-desc">新規店舗立ち上げで育成・オペ確立・ドリンクメニューを担当。『俺のイタリアン KABUKICHO』では原価管理・予約獲得施策・オペ設計で業績トップを維持。</p></div></div>
-    <div class="case rv rv-d2"><div class="case-img rv-clip"><div class="case-img-bg"></div></div><div class="case-body"><span class="case-tag">F&amp;B DIVISION</span><h3 class="case-title">株式会社AppBank Store／Private Kitchen ヒソカ：運営責任者</h3><p class="case-desc">接客、ドリンクメニュー開発、YouTube企画、ワインイベント開催、出納管理。代表直下で運営判断と動画事業ディレクションも担当。</p></div></div>
-    <div class="case rv rv-d3"><div class="case-img rv-clip"><div class="case-img-bg"></div></div><div class="case-body"><span class="case-tag">HR &amp; EDUCATION</span><h3 class="case-title">AIK Human Resources：ボードメンバー</h3><p class="case-desc">飲食特化の人材紹介・プロ店長派遣に参画。営業・マッチング・運営委託・FC出店営業を担当。採用担当として最大20名超を採用・教育。</p></div></div>
+    <!-- Card 1: サッポロビール黒ラベル THE BAR -->
+    <div class="case case--sapporo rv">
+      <div class="case-visual">
+        <img class="case-logo" src="https://sapporothebar.com/wp-content/uploads/2020/09/thebar_logo.png" alt="サッポロ生ビール黒ラベル THE BAR" loading="lazy">
+        <span class="case-brand-badge">FLAGSHIP PROJECT</span>
+        <div class="case-kpi">
+          <div class="case-kpi-item"><div class="case-kpi-num">10,000+</div><div class="case-kpi-label">月間来店者</div></div>
+          <div class="case-kpi-item"><div class="case-kpi-num">6年連続</div><div class="case-kpi-label">売上更新</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <span class="case-role">&#9733; 運営責任者</span>
+        <h3 class="case-title">サッポロビール直営『サッポロ生ビール黒ラベル THE BAR』</h3>
+        <p class="case-desc">品質管理、スタッフ教育、販促・イベント企画、SNS／オウンドメディア運営を統括。コロナ禍以降も来店者数を伸ばし、2025年8月に月間1万人を達成。</p>
+        <div class="case-highlights">
+          <span class="case-hl">品質管理</span><span class="case-hl">スタッフ教育</span><span class="case-hl">SNS運用</span><span class="case-hl">イベント企画</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: 俺の株式会社 -->
+    <div class="case case--oreno rv rv-d1">
+      <div class="case-visual">
+        <img class="case-logo" src="https://www.oreno.co.jp/wp-corp/wp-content/themes/oreno/assets/img/logo_oreno.png" alt="俺の株式会社" loading="lazy">
+        <span class="case-brand-badge">STORE LAUNCH</span>
+        <div class="case-kpi">
+          <div class="case-kpi-item"><div class="case-kpi-num">No.1</div><div class="case-kpi-label">業績トップ</div></div>
+          <div class="case-kpi-item"><div class="case-kpi-num">60%+</div><div class="case-kpi-label">原価率</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <span class="case-role">&#127863; 店長・ソムリエ</span>
+        <h3 class="case-title">俺の株式会社：新規立ち上げ／『俺のイタリアン KABUKICHO』</h3>
+        <p class="case-desc">新規店舗立ち上げで育成・オペ確立・ドリンクメニューを担当。原価管理・予約獲得施策・オペ設計で業績トップを維持。ミシュランシェフの料理を身近な価格で届ける。</p>
+        <div class="case-highlights">
+          <span class="case-hl">新規立ち上げ</span><span class="case-hl">原価管理</span><span class="case-hl">ソムリエ</span><span class="case-hl">オペ設計</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: AppBank / Private Kitchen ヒソカ -->
+    <div class="case case--appbank rv rv-d2">
+      <div class="case-visual">
+        <img class="case-logo" src="https://www.appbank.co.jp/cms/wp-content/themes/appbank/_assets/img/share/logo.png" alt="AppBank" loading="lazy">
+        <span class="case-brand-badge">F&amp;B DIVISION</span>
+        <div class="case-kpi">
+          <div class="case-kpi-item"><div class="case-kpi-num">YouTube</div><div class="case-kpi-label">動画企画</div></div>
+          <div class="case-kpi-item"><div class="case-kpi-num">代表直下</div><div class="case-kpi-label">運営判断</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <span class="case-role">&#127916; 運営責任者</span>
+        <h3 class="case-title">株式会社AppBank Store／Private Kitchen ヒソカ</h3>
+        <p class="case-desc">接客、ドリンクメニュー開発、YouTube企画、ワインイベント開催、出納管理。代表直下で運営判断と動画事業ディレクションも担当。</p>
+        <div class="case-highlights">
+          <span class="case-hl">YouTube企画</span><span class="case-hl">ドリンク開発</span><span class="case-hl">イベント運営</span><span class="case-hl">動画制作</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: AIK Human Resources -->
+    <div class="case case--aik rv rv-d3">
+      <div class="case-visual">
+        <img class="case-logo" src="https://image.en-gage.net/image/logo/390001/logo_0000390761.jpg" alt="AIK Human Resources" loading="lazy">
+        <span class="case-brand-badge">HR &amp; EDUCATION</span>
+        <div class="case-kpi">
+          <div class="case-kpi-item"><div class="case-kpi-num">700+</div><div class="case-kpi-label">累計採用</div></div>
+          <div class="case-kpi-item"><div class="case-kpi-num">20名+</div><div class="case-kpi-label">直接教育</div></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <span class="case-role">&#128188; ボードメンバー</span>
+        <h3 class="case-title">AIK Human Resources：人材紹介・プロ店長派遣</h3>
+        <p class="case-desc">飲食特化の人材紹介・プロ店長派遣に参画。営業・マッチング・運営委託・FC出店営業を担当。採用担当として最大20名超を採用・教育。</p>
+        <div class="case-highlights">
+          <span class="case-hl">人材紹介</span><span class="case-hl">プロ店長派遣</span><span class="case-hl">採用・教育</span><span class="case-hl">FC出店</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1755,16 +1864,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 // ========================================
-// CASE IMAGE PARALLAX
+// CASE VISUAL PARALLAX
 // ========================================
 if (isDesktop) {
-  const caseImgs = document.querySelectorAll('.case-img-bg');
-  if (caseImgs.length) {
+  const caseLogos = document.querySelectorAll('.case-logo');
+  if (caseLogos.length) {
     window.addEventListener('scroll', () => {
-      caseImgs.forEach(img => {
-        const rect = img.closest('.case-img').getBoundingClientRect();
+      caseLogos.forEach(logo => {
+        const rect = logo.closest('.case-visual').getBoundingClientRect();
         const pct = (rect.top + rect.height / 2) / window.innerHeight;
-        img.style.transform = 'translateY(' + ((pct - .5) * -35) + 'px)';
+        logo.style.transform = 'translateY(' + ((pct - .5) * -12) + 'px) scale(1.02)';
       });
     }, { passive: true });
   }
