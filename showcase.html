@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOWCASE | Prism Consulting</title>
+<meta name="description" content="Prism Consultingの制作実績。HP制作・オリジナルアプリ開発・AI業務効率化の事例をご紹介。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f6f5f1;--bg-alt:#eeecea;--white:#fff;
+  --text:#1a1a2e;--text-sub:#3d3d54;--text-muted:#8a8a9a;
+  --prism-b:#5b9bd5;--prism-v:#8b6cc0;--prism-a:#e8a84c;--prism-r:#d97070;--prism-t:#4dab94;
+  --serif:'Cormorant Garamond',serif;--sans:'Noto Sans JP',sans-serif;--mono:'Inter',sans-serif;
+  --radius:20px;--radius-sm:14px;
+  --ease:cubic-bezier(.25,.46,.45,.94);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);line-height:2;font-weight:400;background:var(--bg);overflow-x:hidden}
+
+/* ===== NOISE GRAIN ===== */
+body::before{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  background-repeat:repeat;opacity:.5}
+
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ===== NAV (simple back) ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(246,245,241,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 30px rgba(0,0,0,.04)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:500;letter-spacing:.14em}
+.nav-logo small{display:block;font-family:var(--mono);font-size:.48rem;letter-spacing:.25em;font-weight:400;opacity:.35;margin-top:2px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  font-weight:500;color:var(--text-sub);padding:10px 24px;border-radius:100px;
+  background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.05);transition:all .4s var(--ease-out)}
+.nav-back:hover{background:rgba(0,0,0,.06);transform:translateX(-4px)}
+
+/* ===== HERO ===== */
+.sc-hero{padding:140px 5vw 80px;text-align:center}
+.sc-hero-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;font-weight:500;color:var(--prism-v);opacity:.65;margin-bottom:16px}
+.sc-hero-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;letter-spacing:.02em;margin-bottom:16px;line-height:1.45}
+.sc-hero-sub{font-size:.9rem;color:var(--text-muted);line-height:2;max-width:640px;margin:0 auto}
+
+/* ===== SHOWCASE SECTION ===== */
+.sc-section{padding:80px 5vw 100px}
+.sc-section:nth-child(even){background:linear-gradient(180deg,rgba(246,245,241,.45) 0%,rgba(238,236,234,.2) 50%,rgba(246,245,241,.45) 100%)}
+
+/* Section header with number */
+.sc-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:48px}
+.sc-num{font-family:var(--serif);font-size:3.5rem;font-weight:300;line-height:1;opacity:.12;flex-shrink:0}
+.sc-header-text{flex:1}
+.sc-tag{display:inline-block;font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;font-weight:600;
+  padding:5px 16px;border-radius:100px;margin-bottom:10px}
+.sc-tag--blue{background:rgba(91,155,213,.08);color:var(--prism-b)}
+.sc-tag--purple{background:rgba(139,108,192,.08);color:var(--prism-v)}
+.sc-tag--teal{background:rgba(77,171,148,.08);color:var(--prism-t)}
+.sc-title{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:900;letter-spacing:.02em;margin-bottom:8px;line-height:1.5}
+.sc-subtitle{font-size:.84rem;color:var(--text-muted);line-height:2}
+
+/* Featured badge */
+.sc-featured{display:inline-block;font-family:var(--mono);font-size:.46rem;letter-spacing:.18em;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,var(--prism-v),var(--prism-b));
+  padding:5px 14px;border-radius:100px;margin-left:12px;vertical-align:middle}
+
+/* Content grid */
+.sc-content{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.sc-content--reverse{direction:rtl}
+.sc-content--reverse > *{direction:ltr}
+
+/* Description block */
+.sc-desc{font-size:.86rem;color:var(--text-sub);line-height:2.2;margin-bottom:28px}
+
+/* Proof card */
+.sc-proof{border-radius:var(--radius-sm);padding:24px 28px;margin-bottom:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 24px rgba(0,0,0,.03)}
+.sc-proof-label{font-family:var(--mono);font-size:.52rem;letter-spacing:.15em;font-weight:600;margin-bottom:8px}
+.sc-proof-label--blue{color:var(--prism-b)}
+.sc-proof-label--purple{color:var(--prism-v)}
+.sc-proof-label--teal{color:var(--prism-t)}
+.sc-proof-text{font-size:.92rem;font-weight:700;line-height:1.7;margin-bottom:4px}
+.sc-proof-sub{font-size:.76rem;color:var(--text-muted);line-height:1.8}
+
+/* Feature list */
+.sc-features{list-style:none;margin-bottom:28px}
+.sc-features li{font-size:.82rem;color:var(--text-sub);padding:8px 0 8px 22px;position:relative;line-height:1.8}
+.sc-features li::before{content:'';position:absolute;left:0;top:50%;width:8px;height:8px;border-radius:50%;transform:translateY(-50%)}
+.sc-features--blue li::before{background:var(--prism-b)}
+.sc-features--purple li::before{background:var(--prism-v)}
+.sc-features--teal li::before{background:var(--prism-t)}
+
+/* Visual area */
+.sc-visual{border-radius:var(--radius);overflow:hidden;position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
+  border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 40px rgba(0,0,0,.06)}
+.sc-visual img{width:100%;max-height:420px;display:block;object-fit:cover;object-position:center top}
+.sc-visual-caption{padding:16px 24px;font-size:.7rem;color:var(--text-muted);text-align:center;
+  font-family:var(--mono);letter-spacing:.06em}
+
+/* Phone mockup grid */
+.sc-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px}
+.sc-phone{border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15);
+  background:#0d1020;aspect-ratio:9/19.5}
+.sc-phone img{width:100%;height:100%;object-fit:cover}
+
+/* CTA */
+.sc-cta{display:inline-flex;align-items:center;gap:10px;padding:15px 36px;
+  font-size:.82rem;font-weight:500;letter-spacing:.08em;
+  border-radius:100px;cursor:pointer;transition:all .5s var(--ease-out)}
+.sc-cta--blue{background:var(--prism-b);color:#fff;box-shadow:0 6px 24px rgba(91,155,213,.25)}
+.sc-cta--blue:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(91,155,213,.35)}
+.sc-cta--purple{background:var(--prism-v);color:#fff;box-shadow:0 6px 24px rgba(139,108,192,.25)}
+.sc-cta--purple:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(139,108,192,.35)}
+.sc-cta--teal{background:var(--prism-t);color:#fff;box-shadow:0 6px 24px rgba(77,171,148,.25)}
+.sc-cta--teal:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(77,171,148,.35)}
+
+/* Divider */
+.sc-divider{width:60px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--prism-v),transparent);opacity:.3}
+
+/* Back to top */
+.sc-bottom{padding:80px 5vw;text-align:center}
+.sc-bottom-back{display:inline-flex;align-items:center;gap:10px;padding:17px 44px;
+  background:var(--text);color:#fff;font-size:.82rem;font-weight:500;letter-spacing:.08em;
+  border-radius:100px;transition:all .5s var(--ease-out);
+  box-shadow:0 6px 24px rgba(26,26,46,.15)}
+.sc-bottom-back:hover{background:var(--prism-v);transform:translateY(-3px);box-shadow:0 14px 40px rgba(139,108,192,.3)}
+
+/* ===== FOOTER ===== */
+.footer{padding:64px 5vw;border-top:1px solid rgba(0,0,0,.04);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;letter-spacing:.15em;font-weight:500}
+.footer-logo small{display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;color:var(--text-muted);margin-top:4px;font-weight:300}
+.footer-copy{font-family:var(--mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.08em}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sc-hero{padding:120px 5vw 60px}
+  .sc-section{padding:60px 5vw 80px}
+  .sc-content{grid-template-columns:1fr;gap:32px}
+  .sc-content--reverse{direction:ltr}
+  .sc-header{flex-direction:column;gap:8px}
+  .sc-num{font-size:2.5rem}
+  .sc-phones{grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+  .nav{padding:16px 20px}
+  .footer{flex-direction:column;gap:16px;text-align:center}
+}
+/* ===== FLOATING CANVAS ===== */
+#floatCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nav,.sc-hero,.sc-section,.sc-divider,.sc-bottom,.footer{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="floatCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Prism Consulting<small>PRACTICAL F&B CONSULTING</small></a>
+  <a href="index.html#dxai" class="nav-back">← DX/AIページに戻る</a>
+</nav>
+
+<!-- HERO -->
+<section class="sc-hero">
+  <p class="sc-hero-label rv">03 — DX / AI — SHOWCASE</p>
+  <h1 class="sc-hero-title rv">制作実績・サービス紹介</h1>
+  <p class="sc-hero-sub rv">HP制作・オリジナルアプリ開発・AI業務効率化。<br>すべて打ち合わせの上、完全カスタムで対応します。</p>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ===== 1. WEB DEVELOPMENT ===== -->
+<section class="sc-section" id="web">
+  <div class="sc-header rv">
+    <span class="sc-num">01</span>
+    <div class="sc-header-text">
+      <span class="sc-tag sc-tag--blue">WEB DEVELOPMENT</span>
+      <h2 class="sc-title">コーポレートサイト制作</h2>
+      <p class="sc-subtitle">ブランド世界観を100%反映する、完全オリジナルのHP制作</p>
+    </div>
+  </div>
+
+  <div class="sc-content">
+    <div class="rv">
+      <p class="sc-desc">テンプレートに頼らず、お店やブランドの「らしさ」をゼロから設計。コンセプト策定・デザイン・コーディング・SEO・公開・運用まで、ワンストップで対応します。</p>
+
+      <div class="sc-proof">
+        <p class="sc-proof-label sc-proof-label--blue">APPROACH</p>
+        <p class="sc-proof-text">ブランドの価値観を深く理解した上で、その世界観を余すことなくデジタルに落とし込む。</p>
+        <p class="sc-proof-sub">ヒアリング → コンセプト設計 → デザイン → 実装 → 公開・運用サポート</p>
+      </div>
+
+      <ul class="sc-features sc-features--blue">
+        <li>ブランドの世界観を反映した完全オリジナルデザイン</li>
+        <li>モバイルファースト設計・レスポンシブ対応</li>
+        <li>SEO最適化・アクセス解析の初期設計</li>
+        <li>公開後の運用・更新サポート体制</li>
+        <li>SNS連携・予約動線の最適化</li>
+      </ul>
+
+      <a href="index.html#contact" class="sc-cta sc-cta--blue">制作について相談する →</a>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="sc-visual">
+        <img src="images/showcase-web.jpg" alt="コーポレートサイト制作例">
+        <p class="sc-visual-caption">実績: 飲食ブランドコンサルティング会社 コーポレートサイト</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ===== 2. APP DEVELOPMENT (FEATURED) ===== -->
+<section class="sc-section" id="app">
+  <div class="sc-header rv">
+    <span class="sc-num">02</span>
+    <div class="sc-header-text">
+      <span class="sc-tag sc-tag--purple">APP DEVELOPMENT</span>
+      <span class="sc-featured">FEATURED</span>
+      <h2 class="sc-title">完全オリジナルアプリ開発</h2>
+      <p class="sc-subtitle">業務フローに合わせたフルスクラッチ開発。スタッフが「使いたくなる」UIを追求。</p>
+    </div>
+  </div>
+
+  <div class="sc-content sc-content--reverse">
+    <div class="rv">
+      <p class="sc-desc">既製品のツールでは解決できない、その現場だけの課題に向き合うオリジナルアプリ開発。スタッフのモチベーションを上げ、業務効率と仕事のやりがいを同時に実現します。</p>
+
+      <div class="sc-proof">
+        <p class="sc-proof-label sc-proof-label--purple">CASE STUDY — THEBAR+</p>
+        <p class="sc-proof-text">サッポロ生ビール黒ラベル THE BAR のスタッフ向けオリジナルアプリ。スタッフと関係者からとても高評価！</p>
+        <p class="sc-proof-sub">話題ライブラリ・AI記事提案・投稿承認フロー・スタッフプロフィール管理を搭載。ブランドの世界観に完全マッチしたUI/UXで、スタッフ間のナレッジ共有とコミュニケーションを革新。大阪出店時のマルチ拠点対応も見据えた拡張設計。</p>
+      </div>
+
+      <ul class="sc-features sc-features--purple">
+        <li>完全オリジナル設計 — 業務フローに100%フィットするアプリ</li>
+        <li>ブランドの世界観を反映した洗練されたUI/UX</li>
+        <li>AI連携機能 — コンテンツ提案・自動生成</li>
+        <li>承認ワークフロー — 品質管理を仕組み化</li>
+        <li>拡張設計 — 多店舗展開・新機能追加に対応</li>
+      </ul>
+
+      <a href="index.html#contact" class="sc-cta sc-cta--purple">アプリ開発について相談する →</a>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="sc-visual" style="background:#0a0c14">
+        <div class="sc-phones">
+          <div class="sc-phone">
+            <img src="images/thebar-login.jpg" alt="THEBAR+ ログイン画面">
+          </div>
+          <div class="sc-phone">
+            <img src="images/thebar-library.jpg" alt="THEBAR+ 話題ライブラリ">
+          </div>
+          <div class="sc-phone">
+            <img src="images/thebar-post.jpg" alt="THEBAR+ AI投稿機能">
+          </div>
+        </div>
+        <p class="sc-visual-caption" style="color:rgba(255,255,255,.4)">THEBAR+ — For A Refined Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ===== 3. AI INTEGRATION ===== -->
+<section class="sc-section" id="ai">
+  <div class="sc-header rv">
+    <span class="sc-num">03</span>
+    <div class="sc-header-text">
+      <span class="sc-tag sc-tag--teal">AI INTEGRATION</span>
+      <h2 class="sc-title">AI業務効率化・自動化</h2>
+      <p class="sc-subtitle">現場に定着するAI導入を実現。導入して終わりではなく、使いこなせるまで伴走。</p>
+    </div>
+  </div>
+
+  <div class="sc-content">
+    <div class="rv">
+      <p class="sc-desc">ChatGPTやClaudeなどのAIツールを、現場のスタッフが自然に使いこなせるレベルまで落とし込みます。「AIは難しそう」を「こんなに便利なんだ」に変える、飲食業界に特化したAI導入支援。</p>
+
+      <div class="sc-proof">
+        <p class="sc-proof-label sc-proof-label--teal">APPROACH</p>
+        <p class="sc-proof-text">現場の業務フローを分析し、最も効果の高いポイントからAIを導入。</p>
+        <p class="sc-proof-sub">業務ヒアリング → AI適用ポイント選定 → カスタムツール構築 → 研修 → 定着フォロー</p>
+      </div>
+
+      <ul class="sc-features sc-features--teal">
+        <li>ChatGPT/Claude活用研修・ワークショップ</li>
+        <li>業務フローに合わせたプロンプト設計</li>
+        <li>レポート・マニュアル・SNS投稿の自動生成</li>
+        <li>カスタムAIツールの構築・導入</li>
+        <li>データ分析・売上予測の自動化</li>
+      </ul>
+
+      <a href="index.html#contact" class="sc-cta sc-cta--teal">AI導入について相談する →</a>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="sc-visual">
+        <img src="images/showcase-ai.jpg" alt="AI業務効率化イメージ">
+        <p class="sc-visual-caption">カスタムAIツール導入イメージ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="sc-bottom">
+  <a href="index.html#contact" class="sc-bottom-back">相談してみる →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Prism Consulting<small>飲食経営の実践型コンサルティング</small></div>
+  <p class="footer-copy">&copy; 2025 Prism Consulting. All rights reserved.</p>
+</footer>
+
+<script>
+// Reveal on scroll
+const rvs = document.querySelectorAll('.rv');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+rvs.forEach(el => obs.observe(el));
+
+// ========================================
+// FLOATING ICONS CANVAS BACKGROUND
+// ========================================
+(function(){
+'use strict';
+const canvas = document.getElementById('floatCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, dpr;
+
+function resize(){
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const PI = Math.PI, TAU = PI * 2;
+function rand(a, b){ return Math.random() * (b - a) + a; }
+
+// Darker, more saturated colors for light background
+const colors = [
+  'rgba(60,120,185,A)',  // blue (darker)
+  'rgba(110,78,168,A)',  // violet (darker)
+  'rgba(200,140,40,A)',  // amber (darker)
+  'rgba(45,140,115,A)',  // teal (darker)
+  'rgba(185,80,80,A)'   // rose (darker)
+];
+
+// Icon draw functions (line-art)
+function dWineGlass(c, s){
+  var h=s*.9; c.beginPath(); c.moveTo(-s*.35,-h*.5); c.quadraticCurveTo(-s*.35,-h*.05,0,h*.05); c.quadraticCurveTo(s*.35,-h*.05,s*.35,-h*.5); c.stroke();
+  c.beginPath(); c.moveTo(0,h*.05); c.lineTo(0,h*.4); c.stroke();
+  c.beginPath(); c.moveTo(-s*.25,h*.4); c.lineTo(s*.25,h*.4); c.stroke();
+}
+function dForkKnife(c, s){
+  c.beginPath(); c.moveTo(-s*.2,-s*.45); c.lineTo(-s*.2,s*.45); c.stroke();
+  c.beginPath(); c.moveTo(-s*.32,-s*.45); c.lineTo(-s*.32,-s*.1); c.stroke();
+  c.beginPath(); c.moveTo(-s*.08,-s*.45); c.lineTo(-s*.08,-s*.1); c.stroke();
+  c.beginPath(); c.moveTo(s*.15,-s*.45); c.quadraticCurveTo(s*.32,-s*.1,s*.15,s*.05); c.lineTo(s*.15,s*.45); c.stroke();
+}
+function dCoffee(c, s){
+  c.beginPath(); c.rect(-s*.35,-s*.2,s*.7,s*.55); c.stroke();
+  c.beginPath(); c.arc(s*.35,s*.05,s*.15,-PI*.4,PI*.4); c.stroke();
+  c.beginPath(); c.moveTo(-s*.15,-s*.35); c.quadraticCurveTo(-s*.1,-s*.5,-.05,-s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.05,-s*.38); c.quadraticCurveTo(s*.1,-s*.52,s*.15,-s*.38); c.stroke();
+}
+function dGear(c, s){
+  var r1=s*.35,r2=s*.25,teeth=6; c.beginPath();
+  for(var i=0;i<teeth;i++){var a=i*TAU/teeth; c.lineTo(Math.cos(a)*r1,Math.sin(a)*r1); c.lineTo(Math.cos(a+.3)*r1,Math.sin(a+.3)*r1); c.lineTo(Math.cos(a+.35)*r2,Math.sin(a+.35)*r2); c.lineTo(Math.cos(a+TAU/teeth-.35)*r2,Math.sin(a+TAU/teeth-.35)*r2);}
+  c.closePath(); c.stroke(); c.beginPath(); c.arc(0,0,s*.12,0,TAU); c.stroke();
+}
+function dBrain(c, s){
+  c.beginPath(); c.arc(-s*.12,-s*.1,s*.22,PI*.8,-PI*.2); c.stroke();
+  c.beginPath(); c.arc(s*.12,-s*.1,s*.22,PI*1.2,PI*.2,true); c.stroke();
+  c.beginPath(); c.arc(0,s*.12,s*.18,PI*.3,PI*.7); c.stroke();
+  c.beginPath(); c.moveTo(0,-s*.35); c.lineTo(0,s*.35); c.stroke();
+}
+function dSparkle(c, s){
+  var r=s*.4;
+  c.beginPath(); c.moveTo(0,-r); c.quadraticCurveTo(r*.15,-r*.15,r,0); c.quadraticCurveTo(r*.15,r*.15,0,r); c.quadraticCurveTo(-r*.15,r*.15,-r,0); c.quadraticCurveTo(-r*.15,-r*.15,0,-r); c.closePath(); c.stroke();
+}
+function dStar(c, s){
+  c.beginPath();
+  for(var i=0;i<5;i++){var a=PI/2+i*TAU/5,b=PI/2+(i+.5)*TAU/5; c.lineTo(Math.cos(-a)*s*.45,Math.sin(-a)*s*.45); c.lineTo(Math.cos(-b)*s*.18,Math.sin(-b)*s*.18);}
+  c.closePath(); c.stroke();
+}
+function dNetwork(c, s){
+  var nodes=[{x:0,y:-s*.35},{x:s*.35,y:0},{x:0,y:s*.35},{x:-s*.35,y:0},{x:0,y:0}];
+  for(var i=0;i<4;i++){c.beginPath();c.moveTo(nodes[i].x,nodes[i].y);c.lineTo(0,0);c.stroke();}
+  for(var j=0;j<nodes.length;j++){c.beginPath();c.arc(nodes[j].x,nodes[j].y,s*.06,0,TAU);c.fillStyle=c.strokeStyle;c.fill();}
+}
+function dSmartphone(c, s){
+  var w=s*.35,h=s*.55;
+  c.beginPath(); c.moveTo(-w,-h+s*.08); c.quadraticCurveTo(-w,-h,-(w-s*.08),-h); c.lineTo(w-s*.08,-h); c.quadraticCurveTo(w,-h,w,-h+s*.08);
+  c.lineTo(w,h-s*.08); c.quadraticCurveTo(w,h,w-s*.08,h); c.lineTo(-(w-s*.08),h); c.quadraticCurveTo(-w,h,-w,h-s*.08); c.closePath(); c.stroke();
+  c.beginPath(); c.moveTo(-s*.08,-h+s*.05); c.lineTo(s*.08,-h+s*.05); c.stroke();
+}
+function dWifi(c, s){
+  for(var i=1;i<=3;i++){c.beginPath(); c.arc(0,s*.15,s*.12*i,-PI*.75,-PI*.25); c.stroke();}
+  c.beginPath(); c.arc(0,s*.15,s*.04,0,TAU); c.fill();
+}
+function dClaude(c, s){
+  var rays=6;
+  for(var i=0;i<rays;i++){c.save();c.rotate(TAU/rays*i);c.beginPath();c.moveTo(0,-s*.08);c.lineTo(0,-s*.36);c.stroke();c.beginPath();c.arc(0,-s*.36,s*.055,0,TAU);c.fillStyle=c.strokeStyle;c.fill();c.restore();}
+  c.beginPath();c.arc(0,0,s*.09,0,TAU);c.fillStyle=c.strokeStyle;c.fill();
+}
+function dSaturn(c, s){
+  c.beginPath(); c.arc(0,0,s*.22,0,TAU); c.stroke();
+  c.beginPath(); c.ellipse(0,0,s*.42,s*.12,-.35,0,TAU); c.stroke();
+}
+function dRocket(c, s){
+  c.beginPath(); c.moveTo(0,-s*.45); c.quadraticCurveTo(s*.2,-s*.15,s*.15,s*.2); c.lineTo(s*.05,s*.2); c.lineTo(s*.05,s*.35);
+  c.lineTo(-s*.05,s*.35); c.lineTo(-s*.05,s*.2); c.lineTo(-s*.15,s*.2); c.quadraticCurveTo(-s*.2,-s*.15,0,-s*.45); c.closePath(); c.stroke();
+  c.beginPath(); c.arc(0,-s*.05,s*.07,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(-s*.15,s*.2); c.quadraticCurveTo(-s*.25,s*.1,-s*.22,s*.3); c.stroke();
+  c.beginPath(); c.moveTo(s*.15,s*.2); c.quadraticCurveTo(s*.25,s*.1,s*.22,s*.3); c.stroke();
+}
+function dMusicNote(c, s){
+  c.beginPath(); c.ellipse(-s*.1,s*.25,s*.12,s*.09,-.4,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(s*.02,s*.22); c.lineTo(s*.02,-s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.02,-s*.35); c.quadraticCurveTo(s*.25,-s*.3,s*.2,-s*.15); c.stroke();
+}
+function dKaraokeMic(c, s){
+  c.beginPath(); c.arc(0,-s*.2,s*.16,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(-s*.04,-s*.04); c.lineTo(-s*.2,s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.04,-s*.04); c.lineTo(s*.02,s*.15); c.stroke();
+  c.beginPath(); c.moveTo(-s*.25,s*.32); c.lineTo(-s*.15,s*.42); c.stroke();
+  for(var i=0;i<3;i++){var a=-PI*.6+i*PI*.3; c.beginPath(); c.arc(Math.cos(a)*s*.28,Math.sin(a)*s*.28-s*.12,s*.03,0,TAU); c.fill();}
+}
+
+const iconFns = [dWineGlass,dForkKnife,dCoffee,dStar,dGear,dBrain,dSparkle,dNetwork,dSmartphone,dWifi,dClaude,dSaturn,dRocket,dMusicNote,dKaraokeMic];
+
+// Simple viewport-based floating (same as index.html loader canvas)
+const ICON_N = 34, DOT_N = 14;
+let icons = [], dots = [];
+
+for(let i=0;i<ICON_N;i++){
+  let ci = Math.floor(rand(0,colors.length));
+  icons.push({
+    x: rand(0, W), y: rand(0, H),
+    vx: rand(-.15,.15), vy: rand(-.12,.12),
+    size: rand(22,46), rot: rand(0,TAU), rotV: rand(-.003,.003),
+    alpha: rand(.13,.32), lineW: rand(1.2,2.2),
+    color: colors[ci],
+    draw: iconFns[Math.floor(rand(0,iconFns.length))]
+  });
+}
+for(let j=0;j<DOT_N;j++){
+  let ci2 = Math.floor(rand(0,colors.length));
+  dots.push({
+    x: rand(0, W), y: rand(0, H),
+    vx: rand(-.1,.1), vy: rand(-.08,.08),
+    r: rand(1.5,3.5), alpha: rand(.2,.45),
+    color: colors[ci2]
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+
+  // Dots
+  for(let d=0;d<dots.length;d++){
+    let dt = dots[d];
+    dt.x += dt.vx; dt.y += dt.vy;
+    if(dt.x < -20) dt.x = W+20; if(dt.x > W+20) dt.x = -20;
+    if(dt.y < -20) dt.y = H+20; if(dt.y > H+20) dt.y = -20;
+    ctx.beginPath();
+    ctx.arc(dt.x, dt.y, dt.r, 0, TAU);
+    ctx.fillStyle = dt.color.replace('A', dt.alpha.toString());
+    ctx.fill();
+  }
+
+  // Icons
+  for(let k=0;k<icons.length;k++){
+    let ic = icons[k];
+    ic.x += ic.vx; ic.y += ic.vy; ic.rot += ic.rotV;
+    if(ic.x < -50) ic.x = W+50; if(ic.x > W+50) ic.x = -50;
+    if(ic.y < -50) ic.y = H+50; if(ic.y > H+50) ic.y = -50;
+    ctx.save();
+    ctx.translate(ic.x, ic.y);
+    ctx.rotate(ic.rot);
+    ctx.globalAlpha = ic.alpha;
+    ctx.strokeStyle = ic.color.replace('A','1');
+    ctx.fillStyle = ic.color.replace('A','1');
+    ctx.lineWidth = ic.lineW;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ic.draw(ctx, ic.size);
+    ctx.restore();
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+})();
+</script>
+</body>
+</html>

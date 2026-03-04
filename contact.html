@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ | Prism Consulting</title>
+<meta name="description" content="Prism Consultingへのご相談・お問い合わせ。まだ何も決まっていなくても大丈夫です。飲食業界20年の経験から、最適なご提案をいたします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f6f5f1;--bg-alt:#eeecea;--white:#fff;
+  --text:#1a1a2e;--text-sub:#3d3d54;--text-muted:#8a8a9a;
+  --prism-b:#5b9bd5;--prism-v:#8b6cc0;--prism-a:#e8a84c;--prism-r:#d97070;--prism-t:#4dab94;
+  --serif:'Cormorant Garamond',serif;--sans:'Noto Sans JP',sans-serif;--mono:'Inter',sans-serif;
+  --radius:20px;--radius-sm:14px;
+  --ease:cubic-bezier(.25,.46,.45,.94);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);line-height:2;font-weight:400;background:var(--bg);overflow-x:hidden}
+
+body::before{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  background-repeat:repeat;opacity:.5}
+
+a{color:inherit;text-decoration:none}
+
+/* ===== FLOATING CANVAS ===== */
+#floatCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(246,245,241,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 30px rgba(0,0,0,.04)}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;font-weight:500;letter-spacing:.14em}
+.nav-logo small{display:block;font-family:var(--mono);font-size:.48rem;letter-spacing:.25em;font-weight:400;opacity:.35;margin-top:2px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  font-weight:500;color:var(--text-sub);padding:10px 24px;border-radius:100px;
+  background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.05);transition:all .4s var(--ease-out)}
+.nav-back:hover{background:rgba(0,0,0,.06);transform:translateX(-4px)}
+
+/* ===== HERO ===== */
+.ct-hero{position:relative;z-index:1;padding:160px 5vw 72px;text-align:center}
+.ct-hero-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;font-weight:500;color:var(--prism-v);opacity:.65;margin-bottom:20px}
+.ct-hero-title{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;letter-spacing:.02em;margin-bottom:24px;line-height:1.6}
+.ct-hero-sub{font-size:.88rem;color:var(--text-sub);line-height:2.4;max-width:560px;margin:0 auto}
+.ct-hero-sub strong{color:var(--prism-v);font-weight:700}
+
+/* ===== COMMON TOPICS ===== */
+.ct-topics{position:relative;z-index:1;padding:0 5vw 72px;max-width:900px;margin:0 auto}
+.ct-topics-label{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:28px}
+.ct-topics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ct-topic-card{padding:24px 18px;border-radius:var(--radius-sm);cursor:pointer;text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.8));
+  backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 4px 20px rgba(0,0,0,.03);transition:all .5s var(--ease-out)}
+.ct-topic-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.07)}
+.ct-topic-card.selected{border-color:var(--prism-v);box-shadow:0 8px 28px rgba(139,108,192,.15)}
+.ct-topic-icon{margin-bottom:14px;display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:14px;background:rgba(139,108,192,.06);color:var(--prism-v)}
+.ct-topic-title{font-size:.76rem;font-weight:700;line-height:1.6;margin-bottom:6px}
+.ct-topic-desc{font-size:.64rem;color:var(--text-muted);line-height:1.8}
+
+/* ===== MAIN CONTENT ===== */
+.ct-main{position:relative;z-index:1;padding:0 5vw 88px;max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+
+/* ===== FORM SECTION ===== */
+.ct-form-wrap{border-radius:var(--radius);padding:48px 44px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.9));
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 40px rgba(0,0,0,.05)}
+
+/* Step indicator */
+.ct-steps{display:flex;align-items:center;gap:12px;margin-bottom:40px}
+.ct-step{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:600;color:var(--text-muted);transition:color .4s}
+.ct-step.active{color:var(--prism-v)}
+.ct-step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.65rem;font-weight:700;
+  background:rgba(0,0,0,.04);border:2px solid rgba(0,0,0,.06);transition:all .4s var(--ease-out)}
+.ct-step.active .ct-step-num{background:var(--prism-v);color:#fff;border-color:var(--prism-v)}
+.ct-step.done .ct-step-num{background:var(--prism-t);color:#fff;border-color:var(--prism-t)}
+.ct-step-line{flex:1;height:2px;background:rgba(0,0,0,.06);border-radius:1px;position:relative;overflow:hidden}
+.ct-step-line::after{content:'';position:absolute;left:0;top:0;height:100%;width:0;background:var(--prism-v);border-radius:1px;transition:width .6s var(--ease-out)}
+.ct-step-line.filled::after{width:100%}
+
+/* Form fields */
+.ct-form-page{display:none}
+.ct-form-page.active{display:block}
+.ct-form-page h3{font-size:1.05rem;font-weight:900;margin-bottom:10px;line-height:1.6}
+.ct-form-page p.ct-form-hint{font-size:.76rem;color:var(--text-muted);margin-bottom:32px;line-height:2}
+
+.ct-field{margin-bottom:26px}
+.ct-field label{display:block;font-size:.74rem;font-weight:600;margin-bottom:8px;color:var(--text-sub)}
+.ct-field label .required{font-size:.6rem;color:var(--prism-r);margin-left:6px;font-weight:500}
+.ct-field input,.ct-field textarea,.ct-field select{
+  width:100%;padding:14px 18px;font-size:.88rem;font-family:var(--sans);color:var(--text);line-height:1.7;
+  background:rgba(246,245,241,.7);border:1.5px solid rgba(0,0,0,.08);border-radius:12px;
+  outline:none;transition:all .3s var(--ease-out);resize:vertical}
+.ct-field input:focus,.ct-field textarea:focus,.ct-field select:focus{
+  border-color:var(--prism-v);box-shadow:0 0 0 3px rgba(139,108,192,.1);background:#fff}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:var(--text-muted);font-size:.82rem}
+.ct-field textarea{min-height:130px}
+
+/* Select topic chips in step 2 */
+.ct-chip-group{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.ct-chip{padding:10px 20px;font-size:.78rem;font-weight:500;border-radius:100px;cursor:pointer;
+  background:rgba(0,0,0,.03);border:1.5px solid rgba(0,0,0,.08);transition:all .3s var(--ease-out)}
+.ct-chip:hover{background:rgba(139,108,192,.05);border-color:rgba(139,108,192,.2)}
+.ct-chip.selected{background:rgba(139,108,192,.08);border-color:var(--prism-v);color:var(--prism-v);font-weight:600}
+
+/* Buttons */
+.ct-btn-row{display:flex;gap:14px;margin-top:36px}
+.ct-btn{padding:16px 36px;font-size:.84rem;font-weight:600;letter-spacing:.06em;border:none;border-radius:100px;
+  cursor:pointer;transition:all .5s var(--ease-out);font-family:var(--sans)}
+.ct-btn-next{background:var(--prism-v);color:#fff;box-shadow:0 6px 24px rgba(139,108,192,.25)}
+.ct-btn-next:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(139,108,192,.35)}
+.ct-btn-back{background:rgba(0,0,0,.04);color:var(--text-sub)}
+.ct-btn-back:hover{background:rgba(0,0,0,.08)}
+.ct-btn-submit{background:linear-gradient(135deg,var(--prism-v),var(--prism-b));color:#fff;
+  box-shadow:0 6px 28px rgba(139,108,192,.3);padding:18px 48px;font-size:.9rem;letter-spacing:.08em}
+.ct-btn-submit:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(139,108,192,.4)}
+
+/* ===== SIDEBAR ===== */
+.ct-sidebar{position:sticky;top:110px}
+
+/* Profile card */
+.ct-profile{border-radius:var(--radius);padding:36px 28px;text-align:center;margin-bottom:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.9));
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 40px rgba(0,0,0,.05)}
+.ct-profile-img{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 20px;
+  box-shadow:0 8px 28px rgba(0,0,0,.1);border:3px solid #fff}
+.ct-profile-name{font-size:1rem;font-weight:900;margin-bottom:4px}
+.ct-profile-role{font-size:.68rem;color:var(--text-muted);font-family:var(--mono);letter-spacing:.1em;margin-bottom:18px}
+.ct-profile-msg{font-size:.78rem;color:var(--text-sub);line-height:2.2;text-align:left;
+  padding:18px 20px;border-radius:var(--radius-sm);background:rgba(246,245,241,.6);margin-bottom:20px}
+.ct-profile-exp{display:flex;gap:20px;justify-content:center}
+.ct-profile-exp-item{text-align:center}
+.ct-profile-exp-num{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--prism-v);line-height:1.3}
+.ct-profile-exp-label{font-size:.58rem;color:var(--text-muted);letter-spacing:.05em;margin-top:2px}
+
+/* Assurance card */
+.ct-assure{border-radius:var(--radius);padding:32px 26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.9));
+  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 40px rgba(0,0,0,.05)}
+.ct-assure-title{font-size:.78rem;font-weight:700;margin-bottom:22px;text-align:center}
+.ct-assure-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.ct-assure-item:last-child{margin-bottom:0}
+.ct-assure-icon{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(139,108,192,.06)}
+.ct-assure-text{font-size:.76rem;color:var(--text-sub);line-height:2}
+.ct-assure-text strong{color:var(--text);font-weight:700}
+
+/* Email fallback */
+.ct-email{position:relative;z-index:1;text-align:center;padding:0 5vw 56px}
+.ct-email-text{font-size:.78rem;color:var(--text-muted)}
+.ct-email-text a{color:var(--prism-v);font-weight:600;border-bottom:1px solid rgba(139,108,192,.3);transition:border-color .3s}
+.ct-email-text a:hover{border-color:var(--prism-v)}
+
+/* ===== THANK YOU (hidden by default) ===== */
+.ct-thankyou{display:none;text-align:center;padding:60px 20px}
+.ct-thankyou.show{display:block}
+.ct-thankyou-icon{margin-bottom:20px;display:flex;justify-content:center}
+.ct-thankyou h3{font-size:1.3rem;font-weight:900;margin-bottom:12px}
+.ct-thankyou p{font-size:.88rem;color:var(--text-sub);line-height:2;max-width:440px;margin:0 auto 32px}
+.ct-thankyou-back{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;
+  background:var(--text);color:#fff;font-size:.82rem;font-weight:500;letter-spacing:.08em;
+  border-radius:100px;transition:all .5s var(--ease-out);box-shadow:0 6px 24px rgba(26,26,46,.15)}
+.ct-thankyou-back:hover{background:var(--prism-v);transform:translateY(-3px)}
+
+/* ===== FOOTER ===== */
+.footer{position:relative;z-index:1;padding:64px 5vw;border-top:1px solid rgba(0,0,0,.04);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;letter-spacing:.15em;font-weight:500}
+.footer-logo small{display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;color:var(--text-muted);margin-top:4px;font-weight:300}
+.footer-copy{font-family:var(--mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.08em}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .ct-main{grid-template-columns:1fr;gap:32px}
+  .ct-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ct-topics-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .ct-hero{padding:130px 5vw 56px}
+  .ct-form-wrap{padding:32px 24px}
+  .ct-sidebar{grid-template-columns:1fr}
+  .ct-topics-grid{grid-template-columns:1fr 1fr}
+  .ct-btn-row{flex-direction:column}
+  .ct-btn{width:100%;text-align:center}
+  .ct-chip-group{gap:8px}
+  .ct-chip{padding:8px 16px;font-size:.72rem}
+  .nav{padding:16px 20px}
+  .footer{flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+<canvas id="floatCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Prism Consulting<small>PRACTICAL F&B CONSULTING</small></a>
+  <a href="index.html" class="nav-back">← TOPに戻る</a>
+</nav>
+
+<!-- HERO -->
+<section class="ct-hero">
+  <p class="ct-hero-label rv">CONTACT</p>
+  <h1 class="ct-hero-title rv">まずは、お気軽にご相談ください。</h1>
+  <p class="ct-hero-sub rv"><strong>まだ何も決まっていなくて大丈夫です。</strong><br>「こんなこと聞いてもいいのかな？」くらいの温度感で、<br>ぜひお気軽にお声がけください。</p>
+</section>
+
+<!-- COMMON TOPICS -->
+<div class="ct-topics rv">
+  <p class="ct-topics-label">POPULAR TOPICS — よくある相談例</p>
+  <div class="ct-topics-grid">
+    <div class="ct-topic-card" data-topic="ブランドの方向性を一緒に考えたい">
+      <span class="ct-topic-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" opacity=".15"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg></span>
+      <p class="ct-topic-title">ブランドの方向性</p>
+      <p class="ct-topic-desc">コンセプトや強みの整理から</p>
+    </div>
+    <div class="ct-topic-card" data-topic="HPを新しくしたい・リニューアルしたい">
+      <span class="ct-topic-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <p class="ct-topic-title">HP制作・リニューアル</p>
+      <p class="ct-topic-desc">世界観を伝えるサイト制作</p>
+    </div>
+    <div class="ct-topic-card" data-topic="業務用のオリジナルアプリを作りたい">
+      <span class="ct-topic-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+      <p class="ct-topic-title">オリジナルアプリ開発</p>
+      <p class="ct-topic-desc">現場課題をアプリで解決</p>
+    </div>
+    <div class="ct-topic-card" data-topic="AIで業務を効率化したい・自動化したい">
+      <span class="ct-topic-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z" fill="currentColor" opacity=".1"/></svg></span>
+      <p class="ct-topic-title">AI業務効率化</p>
+      <p class="ct-topic-desc">現場に定着するAI導入</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN: FORM + SIDEBAR -->
+<div class="ct-main">
+  <!-- FORM -->
+  <div class="ct-form-wrap rv">
+    <!-- Step indicator -->
+    <div class="ct-steps">
+      <div class="ct-step active" id="stepInd1">
+        <span class="ct-step-num">1</span>
+        <span>お名前・連絡先</span>
+      </div>
+      <div class="ct-step-line" id="stepLine1"></div>
+      <div class="ct-step" id="stepInd2">
+        <span class="ct-step-num">2</span>
+        <span>ご相談内容</span>
+      </div>
+    </div>
+
+    <form id="contactForm" action="https://formspree.io/f/mkovdzry" method="POST">
+
+      <!-- PAGE 1: Name & Contact -->
+      <div class="ct-form-page active" id="page1">
+        <h3>お名前と連絡先を教えてください</h3>
+        <p class="ct-form-hint">折り返しのご連絡に使用します。通常1営業日以内にお返事いたします。</p>
+
+        <div class="ct-field">
+          <label>お名前 <span class="required">必須</span></label>
+          <input type="text" name="name" placeholder="例: 山田 太郎" required>
+        </div>
+
+        <div class="ct-field">
+          <label>メールアドレス <span class="required">必須</span></label>
+          <input type="email" name="email" placeholder="例: info@example.com" required>
+        </div>
+
+        <div class="ct-field">
+          <label>会社名・店舗名（任意）</label>
+          <input type="text" name="company" placeholder="例: 株式会社○○ / ○○レストラン">
+        </div>
+
+        <div class="ct-btn-row">
+          <button type="button" class="ct-btn ct-btn-next" onclick="goStep2()">次へ — 相談内容 →</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2: Topic & Message -->
+      <div class="ct-form-page" id="page2">
+        <h3>どんなことでご相談ですか？</h3>
+        <p class="ct-form-hint">ざっくりで大丈夫です。「まだよくわからない」も立派なご相談です。</p>
+
+        <div class="ct-field">
+          <label>ご相談のテーマ</label>
+          <div class="ct-chip-group">
+            <span class="ct-chip" data-val="ブランディング相談">ブランディング</span>
+            <span class="ct-chip" data-val="HP制作・リニューアル">HP制作</span>
+            <span class="ct-chip" data-val="オリジナルアプリ開発">アプリ開発</span>
+            <span class="ct-chip" data-val="AI業務効率化">AI導入</span>
+            <span class="ct-chip" data-val="その他・まだ決まっていない">まだ決まっていない</span>
+          </div>
+          <input type="hidden" name="topic" id="topicInput" value="">
+        </div>
+
+        <div class="ct-field">
+          <label>ご相談内容（任意）</label>
+          <textarea name="message" id="messageArea" placeholder="例: 新しくオープンするお店のHPを作りたいのですが、まだコンセプトも固まっていません。一緒に考えてもらえますか？"></textarea>
+        </div>
+
+        <div class="ct-btn-row">
+          <button type="button" class="ct-btn ct-btn-back" onclick="goStep1()">← 戻る</button>
+          <button type="submit" class="ct-btn ct-btn-submit">無料で相談する</button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Thank you -->
+    <div class="ct-thankyou" id="thankyou">
+      <div class="ct-thankyou-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--prism-v)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+      <h3>ありがとうございます！</h3>
+      <p>ご相談内容を確認の上、<strong>1営業日以内</strong>にメールにてご連絡いたします。<br>お話できることを楽しみにしております。</p>
+      <a href="index.html" class="ct-thankyou-back">← TOPページに戻る</a>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="ct-sidebar rv rv-d1">
+    <!-- Profile card -->
+    <div class="ct-profile">
+      <img src="images/profile.jpg" alt="柿沼 謙太朗" class="ct-profile-img">
+      <p class="ct-profile-name">柿沼 謙太朗</p>
+      <p class="ct-profile-role">REPRESENTATIVE / CONSULTANT</p>
+      <div class="ct-profile-msg">
+        飲食業界20年の現場経験をベースに、ブランディングからDX・AI活用まで、「本当に使えるもの」を一緒に考えます。まずはお気軽にどうぞ。
+      </div>
+      <div class="ct-profile-exp">
+        <div class="ct-profile-exp-item">
+          <p class="ct-profile-exp-num">20</p>
+          <p class="ct-profile-exp-label">年の飲食業界経験</p>
+        </div>
+        <div class="ct-profile-exp-item">
+          <p class="ct-profile-exp-num">50+</p>
+          <p class="ct-profile-exp-label">プロジェクト実績</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assurance -->
+    <div class="ct-assure">
+      <p class="ct-assure-title">ご相談にあたって</p>
+      <div class="ct-assure-item">
+        <span class="ct-assure-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--prism-v)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <p class="ct-assure-text"><strong>初回相談は無料です。</strong>費用が発生する前に必ずお見積もりをご案内します。</p>
+      </div>
+      <div class="ct-assure-item">
+        <span class="ct-assure-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--prism-v)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <p class="ct-assure-text"><strong>1営業日以内にお返事。</strong>お急ぎの場合はその旨ご記載ください。</p>
+      </div>
+      <div class="ct-assure-item">
+        <span class="ct-assure-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--prism-v)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <p class="ct-assure-text"><strong>売り込みはしません。</strong>ご状況を伺った上で、最適なご提案をいたします。</p>
+      </div>
+      <div class="ct-assure-item">
+        <span class="ct-assure-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--prism-v)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <p class="ct-assure-text"><strong>個人情報は厳守。</strong>ご相談内容が第三者に共有されることはありません。</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Email fallback -->
+<div class="ct-email rv">
+  <p class="ct-email-text">フォーム以外でのご連絡をご希望の方は <a href="mailto:kakinuma.k@prism-consulting.jp">kakinuma.k@prism-consulting.jp</a> までお気軽にどうぞ。</p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Prism Consulting<small>飲食経営の実践型コンサルティング</small></div>
+  <p class="footer-copy">&copy; 2025 Prism Consulting. All rights reserved.</p>
+</footer>
+
+<script>
+// ===== Reveal on scroll =====
+const rvs = document.querySelectorAll('.rv');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+rvs.forEach(el => obs.observe(el));
+
+// ===== Topic card click → auto-fill =====
+document.querySelectorAll('.ct-topic-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const topic = card.dataset.topic;
+    document.getElementById('topicInput').value = topic;
+    // Select matching chip
+    document.querySelectorAll('.ct-chip').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.ct-chip').forEach(c => {
+      if (topic.includes(c.dataset.val.split('・')[0]) || c.dataset.val.includes(topic.substring(0,4))) {
+        c.classList.add('selected');
+      }
+    });
+    // Auto-fill message hint
+    const msgArea = document.getElementById('messageArea');
+    if (!msgArea.value) {
+      msgArea.placeholder = '「' + topic + '」についてのご相談ですね。\n具体的なイメージやお悩みがあればお聞かせください。\nまだ漠然としていても大丈夫です！';
+    }
+    // Visual feedback
+    document.querySelectorAll('.ct-topic-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    // Scroll to form
+    document.querySelector('.ct-form-wrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+// ===== Chip selection =====
+document.querySelectorAll('.ct-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.ct-chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    document.getElementById('topicInput').value = chip.dataset.val;
+  });
+});
+
+// ===== Step navigation =====
+function goStep2() {
+  const name = document.querySelector('input[name="name"]');
+  const email = document.querySelector('input[name="email"]');
+  if (!name.value.trim()) { name.focus(); name.style.borderColor = 'var(--prism-r)'; return; }
+  if (!email.value.trim() || !email.validity.valid) { email.focus(); email.style.borderColor = 'var(--prism-r)'; return; }
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+  document.getElementById('stepInd1').classList.remove('active');
+  document.getElementById('stepInd1').classList.add('done');
+  document.getElementById('stepLine1').classList.add('filled');
+  document.getElementById('stepInd2').classList.add('active');
+  window.scrollTo({ top: document.querySelector('.ct-form-wrap').offsetTop - 100, behavior: 'smooth' });
+}
+function goStep1() {
+  document.getElementById('page2').classList.remove('active');
+  document.getElementById('page1').classList.add('active');
+  document.getElementById('stepInd2').classList.remove('active');
+  document.getElementById('stepInd1').classList.remove('done');
+  document.getElementById('stepInd1').classList.add('active');
+  document.getElementById('stepLine1').classList.remove('filled');
+}
+
+// ===== Form submission (Formspree) =====
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if (response.ok) {
+      form.style.display = 'none';
+      document.querySelector('.ct-steps').style.display = 'none';
+      document.getElementById('thankyou').classList.add('show');
+    } else {
+      alert('送信に失敗しました。お手数ですがメールでお問い合わせください。');
+    }
+  }).catch(() => {
+    alert('送信に失敗しました。お手数ですがメールでお問い合わせください。');
+  });
+});
+
+// ===== Reset border color on focus =====
+document.querySelectorAll('.ct-field input, .ct-field textarea').forEach(el => {
+  el.addEventListener('focus', () => { el.style.borderColor = ''; });
+});
+
+// ===== FLOATING ICONS CANVAS =====
+(function(){
+'use strict';
+const canvas = document.getElementById('floatCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, dpr;
+
+function resize(){
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const PI = Math.PI, TAU = PI * 2;
+function rand(a, b){ return Math.random() * (b - a) + a; }
+
+const colors = [
+  'rgba(60,120,185,A)',
+  'rgba(110,78,168,A)',
+  'rgba(200,140,40,A)',
+  'rgba(45,140,115,A)',
+  'rgba(185,80,80,A)'
+];
+
+function dWineGlass(c, s){
+  var h=s*.9; c.beginPath(); c.moveTo(-s*.35,-h*.5); c.quadraticCurveTo(-s*.35,-h*.05,0,h*.05); c.quadraticCurveTo(s*.35,-h*.05,s*.35,-h*.5); c.stroke();
+  c.beginPath(); c.moveTo(0,h*.05); c.lineTo(0,h*.4); c.stroke();
+  c.beginPath(); c.moveTo(-s*.25,h*.4); c.lineTo(s*.25,h*.4); c.stroke();
+}
+function dForkKnife(c, s){
+  c.beginPath(); c.moveTo(-s*.2,-s*.45); c.lineTo(-s*.2,s*.45); c.stroke();
+  c.beginPath(); c.moveTo(-s*.32,-s*.45); c.lineTo(-s*.32,-s*.1); c.stroke();
+  c.beginPath(); c.moveTo(-s*.08,-s*.45); c.lineTo(-s*.08,-s*.1); c.stroke();
+  c.beginPath(); c.moveTo(s*.15,-s*.45); c.quadraticCurveTo(s*.32,-s*.1,s*.15,s*.05); c.lineTo(s*.15,s*.45); c.stroke();
+}
+function dCoffee(c, s){
+  c.beginPath(); c.rect(-s*.35,-s*.2,s*.7,s*.55); c.stroke();
+  c.beginPath(); c.arc(s*.35,s*.05,s*.15,-PI*.4,PI*.4); c.stroke();
+  c.beginPath(); c.moveTo(-s*.15,-s*.35); c.quadraticCurveTo(-s*.1,-s*.5,-.05,-s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.05,-s*.38); c.quadraticCurveTo(s*.1,-s*.52,s*.15,-s*.38); c.stroke();
+}
+function dGear(c, s){
+  var r1=s*.35,r2=s*.25,teeth=6; c.beginPath();
+  for(var i=0;i<teeth;i++){var a=i*TAU/teeth; c.lineTo(Math.cos(a)*r1,Math.sin(a)*r1); c.lineTo(Math.cos(a+.3)*r1,Math.sin(a+.3)*r1); c.lineTo(Math.cos(a+.35)*r2,Math.sin(a+.35)*r2); c.lineTo(Math.cos(a+TAU/teeth-.35)*r2,Math.sin(a+TAU/teeth-.35)*r2);}
+  c.closePath(); c.stroke(); c.beginPath(); c.arc(0,0,s*.12,0,TAU); c.stroke();
+}
+function dSparkle(c, s){
+  var r=s*.4;
+  c.beginPath(); c.moveTo(0,-r); c.quadraticCurveTo(r*.15,-r*.15,r,0); c.quadraticCurveTo(r*.15,r*.15,0,r); c.quadraticCurveTo(-r*.15,r*.15,-r,0); c.quadraticCurveTo(-r*.15,-r*.15,0,-r); c.closePath(); c.stroke();
+}
+function dStar(c, s){
+  c.beginPath();
+  for(var i=0;i<5;i++){var a=PI/2+i*TAU/5,b=PI/2+(i+.5)*TAU/5; c.lineTo(Math.cos(-a)*s*.45,Math.sin(-a)*s*.45); c.lineTo(Math.cos(-b)*s*.18,Math.sin(-b)*s*.18);}
+  c.closePath(); c.stroke();
+}
+function dSmartphone(c, s){
+  var w=s*.35,h=s*.55;
+  c.beginPath(); c.moveTo(-w,-h+s*.08); c.quadraticCurveTo(-w,-h,-(w-s*.08),-h); c.lineTo(w-s*.08,-h); c.quadraticCurveTo(w,-h,w,-h+s*.08);
+  c.lineTo(w,h-s*.08); c.quadraticCurveTo(w,h,w-s*.08,h); c.lineTo(-(w-s*.08),h); c.quadraticCurveTo(-w,h,-w,h-s*.08); c.closePath(); c.stroke();
+  c.beginPath(); c.moveTo(-s*.08,-h+s*.05); c.lineTo(s*.08,-h+s*.05); c.stroke();
+}
+function dClaude(c, s){
+  var rays=6;
+  for(var i=0;i<rays;i++){c.save();c.rotate(TAU/rays*i);c.beginPath();c.moveTo(0,-s*.08);c.lineTo(0,-s*.36);c.stroke();c.beginPath();c.arc(0,-s*.36,s*.055,0,TAU);c.fillStyle=c.strokeStyle;c.fill();c.restore();}
+  c.beginPath();c.arc(0,0,s*.09,0,TAU);c.fillStyle=c.strokeStyle;c.fill();
+}
+function dSaturn(c, s){
+  c.beginPath(); c.arc(0,0,s*.22,0,TAU); c.stroke();
+  c.beginPath(); c.ellipse(0,0,s*.42,s*.12,-.35,0,TAU); c.stroke();
+}
+function dRocket(c, s){
+  c.beginPath(); c.moveTo(0,-s*.45); c.quadraticCurveTo(s*.2,-s*.15,s*.15,s*.2); c.lineTo(s*.05,s*.2); c.lineTo(s*.05,s*.35);
+  c.lineTo(-s*.05,s*.35); c.lineTo(-s*.05,s*.2); c.lineTo(-s*.15,s*.2); c.quadraticCurveTo(-s*.2,-s*.15,0,-s*.45); c.closePath(); c.stroke();
+  c.beginPath(); c.arc(0,-s*.05,s*.07,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(-s*.15,s*.2); c.quadraticCurveTo(-s*.25,s*.1,-s*.22,s*.3); c.stroke();
+  c.beginPath(); c.moveTo(s*.15,s*.2); c.quadraticCurveTo(s*.25,s*.1,s*.22,s*.3); c.stroke();
+}
+function dMusicNote(c, s){
+  c.beginPath(); c.ellipse(-s*.1,s*.25,s*.12,s*.09,-.4,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(s*.02,s*.22); c.lineTo(s*.02,-s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.02,-s*.35); c.quadraticCurveTo(s*.25,-s*.3,s*.2,-s*.15); c.stroke();
+}
+function dKaraokeMic(c, s){
+  c.beginPath(); c.arc(0,-s*.2,s*.16,0,TAU); c.stroke();
+  c.beginPath(); c.moveTo(-s*.04,-s*.04); c.lineTo(-s*.2,s*.35); c.stroke();
+  c.beginPath(); c.moveTo(s*.04,-s*.04); c.lineTo(s*.02,s*.15); c.stroke();
+  c.beginPath(); c.moveTo(-s*.25,s*.32); c.lineTo(-s*.15,s*.42); c.stroke();
+  for(var i=0;i<3;i++){var a=-PI*.6+i*PI*.3; c.beginPath(); c.arc(Math.cos(a)*s*.28,Math.sin(a)*s*.28-s*.12,s*.03,0,TAU); c.fill();}
+}
+
+const iconFns = [dWineGlass,dForkKnife,dCoffee,dStar,dGear,dSparkle,dSmartphone,dClaude,dSaturn,dRocket,dMusicNote,dKaraokeMic];
+const ICON_N = 29, DOT_N = 12;
+let icons = [], dots = [];
+
+for(let i=0;i<ICON_N;i++){
+  let ci = Math.floor(rand(0,colors.length));
+  icons.push({
+    x:rand(0,W), y:rand(0,H),
+    vx:rand(-.12,.12), vy:rand(-.1,.1),
+    size:rand(22,44), rot:rand(0,TAU), rotV:rand(-.003,.003),
+    alpha:rand(.12,.28), lineW:rand(1.2,2),
+    color:colors[ci],
+    draw:iconFns[Math.floor(rand(0,iconFns.length))]
+  });
+}
+for(let j=0;j<DOT_N;j++){
+  let ci2 = Math.floor(rand(0,colors.length));
+  dots.push({
+    x:rand(0,W), y:rand(0,H),
+    vx:rand(-.08,.08), vy:rand(-.06,.06),
+    r:rand(1.5,3), alpha:rand(.18,.38),
+    color:colors[ci2]
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  for(let d=0;d<dots.length;d++){
+    let dt=dots[d]; dt.x+=dt.vx; dt.y+=dt.vy;
+    if(dt.x<-20) dt.x=W+20; if(dt.x>W+20) dt.x=-20;
+    if(dt.y<-20) dt.y=H+20; if(dt.y>H+20) dt.y=-20;
+    ctx.beginPath(); ctx.arc(dt.x,dt.y,dt.r,0,TAU);
+    ctx.fillStyle=dt.color.replace('A',dt.alpha.toString()); ctx.fill();
+  }
+  for(let k=0;k<icons.length;k++){
+    let ic=icons[k]; ic.x+=ic.vx; ic.y+=ic.vy; ic.rot+=ic.rotV;
+    if(ic.x<-50) ic.x=W+50; if(ic.x>W+50) ic.x=-50;
+    if(ic.y<-50) ic.y=H+50; if(ic.y>H+50) ic.y=-50;
+    ctx.save(); ctx.translate(ic.x,ic.y); ctx.rotate(ic.rot);
+    ctx.globalAlpha=ic.alpha;
+    ctx.strokeStyle=ic.color.replace('A','1');
+    ctx.fillStyle=ic.color.replace('A','1');
+    ctx.lineWidth=ic.lineW; ctx.lineCap='round'; ctx.lineJoin='round';
+    ic.draw(ctx,ic.size); ctx.restore();
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+})();
+</script>
+</body>
+</html>
