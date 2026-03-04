@@ -436,7 +436,10 @@ function goStep2() {
   document.getElementById('stepInd1').classList.add('done');
   document.getElementById('stepLine1').classList.add('filled');
   document.getElementById('stepInd2').classList.add('active');
-  window.scrollTo({ top: document.querySelector('.ct-form-wrap').offsetTop - 100, behavior: 'smooth' });
+  setTimeout(function(){
+    var formTop = document.querySelector('.ct-steps').getBoundingClientRect().top + window.scrollY - 160;
+    window.scrollTo({ top: formTop, behavior: 'smooth' });
+  }, 50);
 }
 function goStep1() {
   document.getElementById('page2').classList.remove('active');
@@ -445,6 +448,10 @@ function goStep1() {
   document.getElementById('stepInd1').classList.remove('done');
   document.getElementById('stepInd1').classList.add('active');
   document.getElementById('stepLine1').classList.remove('filled');
+  setTimeout(function(){
+    var formTop = document.querySelector('.ct-steps').getBoundingClientRect().top + window.scrollY - 160;
+    window.scrollTo({ top: formTop, behavior: 'smooth' });
+  }, 50);
 }
 
 // ===== Form submission (Formspree) =====
