@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prism Consulting | 飲食経営の実践型コンサルティング</title>
 <meta name="description" content="働くのは、楽しいが一番。やりがいを持ち、成長していく組織をつくります。">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Yomogi&display=swap" rel="stylesheet">
@@ -205,7 +209,7 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .rv-scale.vis{opacity:1;transform:scale(1)}
 
 /* ===== MARQUEE ===== */
-.marquee{overflow:hidden;padding:56px 0;border-top:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04);position:relative;z-index:1;background:transparent}
+.marquee{overflow:hidden;padding:56px 0;border-top:1px solid rgba(0,0,0,.04);border-bottom:1px solid rgba(0,0,0,.04)}
 .marquee-track{display:flex;gap:60px;animation:marquee 35s linear infinite;white-space:nowrap;will-change:transform}
 .marquee-item{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,2rem);font-weight:300;letter-spacing:.12em;color:var(--text-muted);opacity:.25;flex-shrink:0}
 .marquee-dot{color:var(--prism-v);margin:0 10px}
@@ -226,10 +230,10 @@ section{padding:120px 5vw;position:relative;z-index:1}
 
 /* 3 Pillars - horizontal cards */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.pillar{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);
+.pillar{background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);
   border-radius:var(--radius);padding:40px 28px 36px;text-align:center;
-  transition:all .6s var(--ease-out);position:relative;overflow:hidden}
+  transition:all .6s var(--ease-out);position:relative;overflow:hidden;z-index:2}
 .pillar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
   border-radius:0 0 var(--radius) var(--radius);opacity:0;transition:opacity .5s}
 .pillar:nth-child(1)::after{background:var(--prism-b)}
@@ -260,9 +264,9 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .results{background:linear-gradient(180deg,rgba(246,245,241,.45) 0%,rgba(238,236,234,.2) 50%,rgba(246,245,241,.45) 100%)}
 .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:100px}
 .stat{text-align:center;padding:52px 28px;border-radius:var(--radius);
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 4px 24px rgba(0,0,0,.03);transition:all .6s var(--ease-out)}
+  background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);position:relative;z-index:2;
+  box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .6s var(--ease-out)}
 .stat:hover{transform:translateY(-10px);box-shadow:0 24px 56px rgba(0,0,0,.07)}
 .stat-num{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.6rem);font-weight:500;line-height:1;margin-bottom:8px}
 .stat:nth-child(1) .stat-num{background:linear-gradient(135deg,var(--prism-b),#7eb8da);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -273,8 +277,8 @@ section{padding:120px 5vw;position:relative;z-index:1}
 
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .case{border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.90));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
+  background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);position:relative;z-index:2;
   box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .6s var(--ease-out)}
 .case:hover{transform:translateY(-10px);box-shadow:0 24px 56px rgba(0,0,0,.08)}
 .case-visual{height:250px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
@@ -331,19 +335,6 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .case-hl{font-size:.56rem;padding:3px 10px;border-radius:100px;font-weight:500;
   background:rgba(0,0,0,.03);color:var(--text-sub);border:1px solid rgba(0,0,0,.04)}
 
-/* ===== DIFFERENCE ===== */
-.diff-wrap{max-width:840px;margin:0 auto;border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 40px rgba(0,0,0,.04)}
-.diff-table{width:100%;border-collapse:collapse}
-.diff-table thead th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;font-weight:500;padding:26px 30px;text-align:left;border-bottom:2px solid var(--bg-alt);color:var(--text-muted)}
-.diff-table thead th:last-child{color:var(--prism-v);font-weight:700}
-.diff-table tbody td{font-size:.85rem;padding:24px 30px;border-bottom:1px solid rgba(0,0,0,.03);color:var(--text-muted);transition:background .4s}
-.diff-table tbody td:first-child{font-weight:500;color:var(--text-sub)}
-.diff-table tbody td:last-child{color:var(--text);font-weight:600}
-.diff-table tbody tr:last-child td{border-bottom:0}
-.diff-table tbody tr:hover{background:rgba(139,108,192,.03)}
-
 /* ===== PROFILE ===== */
 .timeline{position:relative;padding-left:52px;max-width:720px}
 .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;
@@ -363,9 +354,9 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .process{background:linear-gradient(180deg,rgba(246,245,241,.45) 0%,rgba(238,236,234,.2) 50%,rgba(246,245,241,.45) 100%)}
 .process-row{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .step{border-radius:var(--radius);padding:48px 18px;text-align:center;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 4px 24px rgba(0,0,0,.03);transition:all .6s var(--ease-out);position:relative}
+  background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);
+  box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .6s var(--ease-out);position:relative;z-index:2}
 .step:hover{transform:translateY(-10px);box-shadow:0 24px 56px rgba(0,0,0,.07)}
 .step::after{content:'';position:absolute;right:-10px;top:50%;transform:translateY(-50%);
   border-left:7px solid var(--prism-v);border-top:5px solid transparent;border-bottom:5px solid transparent;opacity:.15;z-index:2;
@@ -389,8 +380,8 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .contact-note{font-size:.75rem;color:var(--text-muted)}
 
 .form-card{border-radius:var(--radius);padding:48px;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 48px rgba(0,0,0,.05)}
+  background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);position:relative;z-index:2;box-shadow:0 12px 48px rgba(0,0,0,.05)}
 .fg{margin-bottom:28px}
 .fl{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;font-weight:500;color:var(--text-sub);margin-bottom:8px}
 .fi,.ft{width:100%;padding:15px 20px;background:rgba(255,255,255,.6);border:1.5px solid rgba(0,0,0,.04);border-radius:12px;color:var(--text);
@@ -417,9 +408,9 @@ section{padding:120px 5vw;position:relative;z-index:1}
 
 /* 3-column feature grid */
 .dxai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:68px}
-.dxai-card{background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
-  border-radius:var(--radius);padding:48px 36px;position:relative;overflow:hidden;
+.dxai-card{background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);
+  border-radius:var(--radius);padding:48px 36px;position:relative;overflow:hidden;z-index:2;
   transition:all .6s var(--ease-out)}
 .dxai-card:hover{transform:translateY(-10px);box-shadow:0 28px 64px rgba(0,0,0,.07)}
 .dxai-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0;transition:height .5s var(--ease-out)}
@@ -455,14 +446,14 @@ section{padding:120px 5vw;position:relative;z-index:1}
 /* Showcase row */
 .dxai-showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .dxai-showcase-item{border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.88));
-  backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.65);
-  box-shadow:0 4px 24px rgba(0,0,0,.03);transition:all .6s var(--ease-out);cursor:pointer}
+  background:linear-gradient(145deg,#fff,#f9f8f6);
+  border:1px solid rgba(230,228,224,.7);position:relative;z-index:2;
+  box-shadow:0 4px 24px rgba(0,0,0,.04);transition:all .6s var(--ease-out);cursor:pointer}
 .dxai-showcase-item:hover{transform:translateY(-10px);box-shadow:0 28px 64px rgba(0,0,0,.08)}
-.dxai-showcase-item:nth-child(2):hover{background:linear-gradient(145deg,rgba(139,108,192,.03),rgba(255,255,255,.92))}
+.dxai-showcase-item:nth-child(2):hover{background:linear-gradient(145deg,rgba(139,108,192,.04),#fff)}
 
 /* Showcase image area */
-.dxai-showcase-img{height:220px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.dxai-showcase-img{height:220px;overflow:hidden;position:relative}
 .dxai-showcase-img-bg{width:100%;height:135%;position:absolute;top:-17%;
   background-size:cover;background-position:center;transition:transform 1s var(--ease-out),filter .6s var(--ease-out);filter:brightness(.95)}
 .dxai-showcase-item:hover .dxai-showcase-img-bg{transform:scale(1.08);filter:brightness(1.02)}
@@ -470,16 +461,15 @@ section{padding:120px 5vw;position:relative;z-index:1}
 .dxai-showcase-item:nth-child(2) .dxai-showcase-img-bg{background:#0a0c14 url('images/showcase-app.jpg') center/cover no-repeat}
 .dxai-showcase-item:nth-child(3) .dxai-showcase-img-bg{background:#0a1a18 url('images/showcase-ai.jpg') center/cover no-repeat}
 
-/* Showcase icon overlay */
-.dxai-showcase-icon-wrap{position:relative;z-index:2;width:68px;height:68px;border-radius:50%;
+/* Showcase icon - subtle glass badge at bottom-left inside image */
+.dxai-showcase-icon-wrap{position:absolute;z-index:4;bottom:14px;left:16px;width:40px;height:40px;border-radius:12px;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.22);
   transition:transform .5s var(--ease-out),background .4s}
-.dxai-showcase-item:hover .dxai-showcase-icon-wrap{transform:scale(1.12) rotate(-5deg);background:rgba(255,255,255,.55)}
-.dxai-showcase-icon-wrap svg{width:32px;height:32px;stroke-width:1.5;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.dxai-showcase-item:nth-child(1) .dxai-showcase-icon-wrap{color:var(--prism-b)}
-.dxai-showcase-item:nth-child(2) .dxai-showcase-icon-wrap{color:var(--prism-v)}
-.dxai-showcase-item:nth-child(3) .dxai-showcase-icon-wrap{color:var(--prism-t)}
+.dxai-showcase-item:hover .dxai-showcase-icon-wrap{transform:scale(1.08);background:rgba(255,255,255,.28)}
+.dxai-showcase-icon-wrap svg{width:20px;height:20px;stroke-width:1.5;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.dxai-showcase-icon-wrap{color:rgba(255,255,255,.8)}
 
 /* Showcase body */
 .dxai-showcase-body{padding:28px;display:flex;flex-direction:column;flex:1}
@@ -537,7 +527,7 @@ section{padding:120px 5vw;position:relative;z-index:1}
   color:var(--prism-v);opacity:.5;margin-bottom:18px;text-align:center}
 
 /* ===== FOOTER ===== */
-.footer{padding:64px 5vw;border-top:1px solid rgba(0,0,0,.04);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.footer{padding:64px 5vw;border-top:1px solid rgba(0,0,0,.04);display:flex;justify-content:space-between;align-items:center}
 .footer-logo{font-family:var(--serif);font-size:1.1rem;letter-spacing:.15em;font-weight:500}
 .footer-logo small{display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.2em;color:var(--text-muted);margin-top:4px;font-weight:300}
 .footer-copy{font-family:var(--mono);font-size:.6rem;color:var(--text-muted);letter-spacing:.08em}
@@ -563,16 +553,16 @@ section{padding:120px 5vw;position:relative;z-index:1}
   .nav-links.open a{font-size:1rem}
   .hero{padding:0 5vw}
   .hero-en-line{font-size:clamp(3rem,15vw,5.5rem)}
-  .hero-cta{flex-direction:column;gap:12px}.btn-glow,.btn-glass{justify-content:center}
+  .hero-cta{flex-direction:column;gap:12px}.btn-glow,.btn-glass{justify-content:center;white-space:nowrap}
+  .contact-cta-row{gap:10px}.contact-cta-row .btn-glow,.contact-cta-row .btn-glass{padding:15px 24px;font-size:.85rem;white-space:nowrap}
   .pillars{grid-template-columns:1fr;gap:20px}
   .stats-row,.cases{grid-template-columns:1fr}
-  .diff-table thead th,.diff-table tbody td{padding:14px 18px;font-size:.8rem}
   .process-row{grid-template-columns:repeat(2,1fr)}.step::after{display:none}
   .contact-grid{grid-template-columns:1fr;gap:48px}
   .footer{flex-direction:column;gap:16px;text-align:center}
   .dxai-showcase-img{height:180px}
-  .dxai-showcase-icon-wrap{width:56px;height:56px}
-  .dxai-showcase-icon-wrap svg{width:26px;height:26px}
+  .dxai-showcase-icon-wrap{width:36px;height:36px;bottom:12px;left:14px;border-radius:10px}
+  .dxai-showcase-icon-wrap svg{width:18px;height:18px}
   .dxai-showcase-body{padding:22px}
   .dxai-showcase-proof{font-size:.7rem;padding:8px 12px}
   .dxai-showcase-features li{font-size:.7rem}
@@ -940,24 +930,9 @@ section{padding:120px 5vw;position:relative;z-index:1}
   </div>
 </section>
 
-<!-- DIFFERENCE -->
-<section class="difference" id="difference">
-  <div class="section-header rv"><p class="section-label">04 — DIFFERENCE</p><h2 class="section-title">他社との違い</h2><p class="section-title-jp">実行責任まで持つ、それがPrism。</p><div class="prism-line"></div></div>
-  <div class="diff-wrap rv rv-d1 rv-scale">
-    <table class="diff-table"><thead><tr><th></th><th>一般的な飲食コンサル</th><th>Prism Consulting</th></tr></thead>
-    <tbody>
-      <tr><td>スタンス</td><td>アドバイス中心</td><td>実行責任まで持つ</td></tr>
-      <tr><td>判断基準</td><td>数字だけ</td><td>現場 × 数字</td></tr>
-      <tr><td>支援形態</td><td>単発支援</td><td>継続伴走型</td></tr>
-      <tr><td>重視するもの</td><td>理論重視</td><td>実践重視</td></tr>
-      <tr><td>成果への責任</td><td>レポート納品で完了</td><td>定着・仕組み化まで伴走</td></tr>
-    </tbody></table>
-  </div>
-</section>
-
 <!-- PROFILE -->
 <section class="profile" id="profile">
-  <div class="section-header rv"><p class="section-label">05 — PROFILE</p><h2 class="section-title">代表プロフィール</h2><p class="section-title-jp">現場から経営へ、一貫した実践者。</p><div class="prism-line"></div></div>
+  <div class="section-header rv"><p class="section-label">04 — PROFILE</p><h2 class="section-title">代表プロフィール</h2><p class="section-title-jp">現場から経営へ、一貫した実践者。</p><div class="prism-line"></div></div>
   <div class="timeline" id="timeline">
     <div class="tl-item rv"><div class="tl-year">Career Start</div><div class="tl-title">俺の株式会社</div><div class="tl-desc">「俺のフレンチ」「俺のイタリアン」等、話題の飲食業態にて複数店舗の立ち上げに参画。店長として現場経営の基礎を確立。ソムリエ資格を取得。</div></div>
     <div class="tl-item rv rv-d1"><div class="tl-year">Next Stage</div><div class="tl-title">AppBank株式会社</div><div class="tl-desc">IT企業における飲食部門の責任者として、テクノロジーと店舗運営を融合した新しいアプローチを実践。</div></div>
@@ -968,7 +943,7 @@ section{padding:120px 5vw;position:relative;z-index:1}
 
 <!-- PROCESS -->
 <section class="process" id="process">
-  <div class="section-header rv"><p class="section-label">06 — PROCESS</p><h2 class="section-title">進め方</h2><p class="section-title-jp">無理なく、いま一番効くところから始めます。</p><div class="prism-line"></div></div>
+  <div class="section-header rv"><p class="section-label">05 — PROCESS</p><h2 class="section-title">進め方</h2><p class="section-title-jp">無理なく、いま一番効くところから始めます。</p><div class="prism-line"></div></div>
   <div class="process-row">
     <div class="step rv"><div class="step-num">01</div><div class="step-name">ヒアリング</div><div class="step-detail">課題感・目標の<br>共有</div></div>
     <div class="step rv rv-d1"><div class="step-num">02</div><div class="step-name">現場診断</div><div class="step-detail">実地調査・<br>数値分析</div></div>
@@ -986,7 +961,7 @@ section{padding:120px 5vw;position:relative;z-index:1}
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="section-header rv"><p class="section-label">07 — CONTACT</p><h2 class="section-title">お問い合わせ</h2><div class="prism-line"></div></div>
+  <div class="section-header rv"><p class="section-label">06 — CONTACT</p><h2 class="section-title">お問い合わせ</h2><div class="prism-line"></div></div>
   <div class="contact-grid">
     <div class="rv rv-d1">
       <p class="contact-msg">まずは状況を<br>聞かせてください。</p>
