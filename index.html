@@ -970,10 +970,11 @@ section{padding:120px 5vw;position:relative;z-index:1}
       <p class="contact-note">ご相談内容に応じて、関わり方（スポット／伴走）をご提案します。</p>
     </div>
     <div class="form-card rv rv-d2">
-      <form onsubmit="handleSubmit(event)">
-        <div class="fg"><label class="fl">お名前</label><input type="text" class="fi" placeholder="山田 花子" required></div>
-        <div class="fg"><label class="fl">メールアドレス</label><input type="email" class="fi" placeholder="example@prism-consulting.jp" required></div>
-        <div class="fg"><label class="fl">相談内容</label><textarea class="ft" placeholder="いま気になっていることを教えてください。" required></textarea></div>
+      <form id="topContactForm" action="https://formspree.io/f/mkovdzry" method="POST">
+        <div class="fg"><label class="fl">お名前</label><input type="text" name="name" class="fi" placeholder="山田 花子" required></div>
+        <div class="fg"><label class="fl">メールアドレス</label><input type="email" name="email" class="fi" placeholder="example@prism-consulting.jp" required></div>
+        <div class="fg"><label class="fl">相談内容</label><textarea name="message" class="ft" placeholder="いま気になっていることを教えてください。" required></textarea></div>
+        <input type="hidden" name="topic" value="TOPページからのお問い合わせ">
         <button type="submit" class="fs">送信する</button>
       </form>
     </div>
@@ -2017,10 +2018,24 @@ sNums.forEach(el => cObs.observe(el));
 // ========================================
 // FORM
 // ========================================
-window.handleSubmit = function(e) {
+document.getElementById('topContactForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  alert('お問い合わせありがとうございます。\n内容を確認のうえ、折り返しご連絡いたします。');
-};
+  var form = e.target;
+  var data = new FormData(form);
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(function(response) {
+    if (response.ok) {
+      form.innerHTML = '<div style="text-align:center;padding:40px 0"><p style="font-size:1.2rem;font-weight:700;margin-bottom:12px">ありがとうございます！</p><p style="font-size:.84rem;color:var(--text-sub);line-height:2">ご相談内容を確認の上、<strong>2営業日以内</strong>にご連絡いたします。</p></div>';
+    } else {
+      alert('送信に失敗しました。お手数ですが contact.html からお問い合わせください。');
+    }
+  }).catch(function() {
+    alert('送信に失敗しました。お手数ですが contact.html からお問い合わせください。');
+  });
+});
 
 })();
 </script>
