@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ | Prism Consulting</title>
+<meta name="description" content="Prism Consultingへのご相談・お問い合わせ。店づくり・人づくりから、HP・アプリ、AIの仕組みづくりまで。まだ何も決まっていなくても大丈夫です。">
+<link rel="canonical" href="https://prism-consulting.jp/contact.html">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f6f5f1;--ink:#1a1a2e;--serif:'Cormorant Garamond',serif;--sans:'Noto Sans JP',sans-serif;--mono:'Inter',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ai:linear-gradient(120deg,#7260c0 0%,#606ec9 48%,#4575c6 100%)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding:112px 0 24px;overflow-x:clip;background:var(--paper);-webkit-text-size-adjust:100%}
+body{--c:#1a1a2e;--sub:#3d3d54;--mut:#62627a;--rule:rgba(26,26,46,.16);--line:#77778a;--acc:#7654ad;--err:#b3363b;
+  font-family:var(--sans);line-height:1.8;color:var(--c);background:var(--paper);overflow-x:clip;transition:color .6s;-webkit-font-smoothing:antialiased}
+html:has(body[data-s=a]){background:#5a68c6}
+body[data-s=a]{background:none;--c:#fff;--sub:#fff;--mut:#fff;--rule:rgba(255,255,255,.34);--line:rgba(255,255,255,.72);--acc:#fff;--err:#ffe1a8}
+a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+fieldset{border:0;min-width:0}ul{list-style:none}
+:is(a,button,input,textarea):focus-visible{outline:2px solid #3f7fb8;outline-offset:4px;border-radius:6px}
+[data-s=a] :is(a,button,input,textarea):focus-visible{outline-color:#fff}
+.ph{word-break:keep-all;overflow-wrap:break-word}
+#ai,#cv,#grain{position:fixed;inset:0;pointer-events:none}
+#ai{z-index:0;background:var(--ai);overflow:hidden;clip-path:inset(0 0 0 100%)}
+#ai i{position:absolute;border-radius:50%}
+#ai i:first-child{left:-24%;top:66%;width:52%;height:92%;background:radial-gradient(closest-side,rgba(236,140,118,.34),rgba(236,140,118,.15) 42%,rgba(236,140,118,0));animation:g1 19s ease-in-out infinite alternate}
+#ai i:last-child{left:69%;top:58%;width:62%;height:92%;background:radial-gradient(closest-side,rgba(72,170,220,.3),rgba(72,170,220,.14) 42%,rgba(72,170,220,0))}
+@keyframes g1{from{transform:translate(-5%,3%)}to{transform:translate(5%,-4%) scale(1.06)}}
+#cv{z-index:1;width:100%;height:100%}
+#grain{z-index:8;opacity:.5;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E")}
+#hd{position:sticky;top:0;z-index:6;height:64px;padding:0 max(5vw,calc((100vw - 1240px)/2));display:flex;align-items:center;justify-content:space-between;transition:background .5s,box-shadow .5s}
+#hd.on{background:rgba(246,245,241,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 1px 30px rgba(0,0,0,.04)}
+[data-s=a] #hd.on{background:rgba(78,84,186,.86);box-shadow:0 1px 0 rgba(255,255,255,.16)}
+.lg{font:500 1.14rem/1 var(--serif);letter-spacing:.14em;white-space:nowrap;padding:14px 0}
+.bk{display:flex;align-items:center;gap:9px;min-height:44px;font-size:.82rem;font-weight:500;white-space:nowrap}
+.bk svg{transition:transform .4s var(--ease)}.bk:hover svg{transform:translateX(-4px)}
+main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(640px,54%));gap:0 clamp(36px,5.4vw,88px);padding:clamp(28px,5vh,56px) max(5vw,calc((100vw - 1240px)/2)) 96px}
+.en span{display:block;white-space:pre}
+.en{position:absolute;z-index:-1;left:calc(max(5vw,(100vw - 1240px)/2) - 8px);top:22px;font:600 clamp(5rem,13.4vw,12.6rem)/.86 var(--serif);letter-spacing:-.03em;white-space:nowrap;opacity:.07;pointer-events:none;user-select:none}
+[data-s=a] .en{opacity:.1}
+.l{position:sticky;top:104px;align-self:start;padding-top:clamp(20px,5vh,52px)}
+h1{font-weight:900;font-size:clamp(2.1rem,3.95vw,3.7rem);line-height:1.42;letter-spacing:.02em}
+h1 span{display:block;white-space:nowrap}
+.ld{margin-top:22px;font-size:1rem;line-height:2;color:var(--sub)}
+.ld b{display:block;font-weight:700;color:var(--c)}
+.fc{margin-top:clamp(28px,5vh,48px);max-width:460px;border-top:1px solid var(--rule)}
+.fc li{padding:13px 0;border-bottom:1px solid var(--rule);font-size:.86rem;line-height:1.75;color:var(--sub)}
+.fc b{display:block;font-size:.98rem;font-weight:700;color:var(--c)}
+.me{display:flex;align-items:center;gap:14px;margin-top:24px;font-size:.84rem;line-height:1.6;color:var(--sub)}
+.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#f3f1ec;box-shadow:0 0 0 1px var(--rule)}
+.me b{display:block;font-size:1rem;color:var(--c)}
+.sh{position:relative;align-self:start;background:#fff;border:1px solid transparent;border-radius:6px;padding:clamp(24px,2.7vw,40px);
+  box-shadow:0 1px 2px rgba(26,26,46,.05),0 22px 60px rgba(60,50,30,.09);transition:background-color .6s,border-radius .6s,border-color .6s}
+[data-s=a] .sh{border-radius:18px;border-color:rgba(255,255,255,.4);
+  background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 48%,rgba(46,38,140,.12)),rgba(62,52,168,.4);
+  box-shadow:0 34px 70px -30px rgba(22,16,86,.62),inset 0 1px 0 rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(22px) saturate(1.45) brightness(.9);backdrop-filter:blur(22px) saturate(1.45) brightness(.9)}
+.q{display:flex;align-items:baseline;gap:10px;font-size:.92rem;font-weight:700;line-height:1.6}
+.q small{font-size:.75rem;font-weight:500;color:var(--mut)}
+.q .rq{color:var(--acc);font-weight:700}
+.pk{position:relative;display:flex;height:132px;margin-top:12px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.pk label{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;transition:flex-grow .9s var(--ease)}
+.pk label:has(:checked){flex-grow:1.9}
+.pk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pk label:has(:focus-visible){outline:3px solid #3f7fb8;outline-offset:-5px;border-radius:12px}
+.pk .a:has(:focus-visible){outline-color:#fff}
+.pk .c{background:#f3f0e8;color:#1a1a2e}.pk .a{background:var(--ai);color:#fff}
+[data-s=a] .pk .a{background:linear-gradient(120deg,#5d49b4,#4356bb 50%,#2f61b4)}
+.pk i{font:500 1.9rem/1.1 var(--serif);letter-spacing:.04em}
+.pk span{margin-top:7px;font-size:.84rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.pk em{display:flex;align-items:center;gap:6px;margin-top:7px;font-style:normal;font-size:.75rem;font-weight:500;line-height:1.4;white-space:nowrap}
+.pk em::before{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor}
+.pk :checked~em::before{border-width:4.5px}
+.pk em::after{content:"こちらを選ぶ"}.pk :checked~em::after{content:"選んでいます"}
+.b{margin-top:30px}
+.tp{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.tp label{position:relative;cursor:pointer}
+.tp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.tp span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:.86rem;font-weight:500;line-height:1.4;transition:background .3s,color .3s,border-color .3s}
+.tp label:hover span{border-color:var(--c)}
+.tp :checked+span{background:var(--c);border-color:var(--c);color:#fff}
+[data-s=a] .tp :checked+span{color:#1a1a2e}
+.tp :focus-visible+span{outline:2px solid #3f7fb8;outline-offset:3px}[data-s=a] .tp :focus-visible+span{outline-color:#fff}
+fieldset[hidden]{display:none}
+.f input,.f textarea{display:block;width:100%;font:400 1rem/1.7 var(--sans);color:var(--c);background:none;border:0;border-radius:0;caret-color:var(--acc)}
+.f input{height:46px;border-bottom:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.f input:focus{outline:0;border-color:var(--acc);box-shadow:0 1px 0 var(--acc)}
+.f textarea{margin-top:4px;height:164px;min-height:123px;resize:vertical;line-height:41px;padding:0 2px;border-bottom:1px solid var(--line);
+  background:repeating-linear-gradient(transparent 0 40px,var(--rule) 40px 41px) local;transition:none}
+.f textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 1px 0 var(--acc)}
+.f ::placeholder{color:var(--mut);opacity:.86;font-size:.92rem}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}.g .w{grid-column:1/-1}
+.er{display:none;margin-top:8px;font-size:.82rem;font-weight:700;line-height:1.6;color:var(--err)}
+.bad .er,.er.on{display:block}
+.bad input,.bad input:focus{border-color:var(--err);box-shadow:0 1px 0 var(--err)}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;margin-top:36px;border-radius:99px;font-size:1rem;font-weight:700;letter-spacing:.06em;
+  background:linear-gradient(135deg,#7d5cb6,#3f7fb8);color:#fff;box-shadow:0 6px 24px rgba(139,108,192,.25);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+[data-s=a] .go{background:#fff;color:#1a1a2e;box-shadow:0 6px 24px rgba(26,26,60,.28)}
+.go:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(80,70,160,.34)}
+.go svg{transition:transform .4s var(--ease)}.go:hover svg{transform:translateX(5px)}
+.go[disabled]{cursor:default;transform:none;opacity:.75}.go[disabled] svg{display:none}
+.af{margin-top:14px;text-align:center;font-size:.82rem;color:var(--sub)}
+.er a,.af a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.ok{padding:clamp(28px,6vh,72px) 0;text-align:center}
+.ok h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:900;line-height:1.5;outline:0}
+.ok p{text-wrap:balance;margin:18px auto 32px;max-width:27em;font-size:1rem;line-height:2;color:var(--sub)}
+.ok .go{width:auto;display:inline-flex;margin:0;padding:0 40px;min-height:54px;font-size:.9rem}
+[hidden]{display:none!important}
+footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding:22px max(5vw,calc((100vw - 1240px)/2)) calc(26px + env(safe-area-inset-bottom));font-size:.76rem}
+[data-s=a] footer{background:rgba(48,46,140,.34)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+footer a:hover{text-decoration:underline;text-underline-offset:6px}
+footer p{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em}
+@media(max-width:1060px){.pk label:has(:checked){flex-grow:1.4}}
+@media(max-width:860px){
+  main{display:flex;flex-direction:column;padding-top:36px;padding-bottom:64px}
+  .l{display:contents}.sh{order:1;margin-top:36px;width:100%}.fc{order:2;margin-top:48px;max-width:none;width:100%}.me{order:3}
+  .en{top:10px;font-size:15vw}.en span{display:inline}h1{font-size:clamp(1.8rem,8.6vw,3.4rem)}
+}
+@media(max-width:560px){
+  #hd{padding:0 20px;height:58px}.lg{font-size:.98rem;letter-spacing:.1em}.bk{font-size:.78rem}
+  main{padding-left:20px;padding-right:20px}.en{left:16px;font-size:17.5vw}
+  .sh{margin-left:-6px;width:calc(100% + 12px);padding:24px 18px 28px}.g{grid-template-columns:1fr}
+  .pk{height:124px}.pk label:has(:checked){flex-grow:1.45}.pk i{font-size:1.6rem}.pk span{font-size:.76rem}
+  .tp span{padding:0 15px}footer{flex-direction:column;align-items:flex-start;padding-left:20px;padding-right:20px}
+}
+@media(max-width:350px){.pk label:has(:checked){flex-grow:1.1}.pk i{font-size:1.4rem}.pk span{font-size:.7rem}.lg{font-size:.84rem;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body data-s="c">
+<div id="ai" aria-hidden="true"><i></i><i></i></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+<header id="hd">
+  <a class="lg" href="/">PRISM CONSULTING</a>
+  <a class="bk" id="bk" href="/#consulting"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>トップへ戻る</a>
+</header>
+<main>
+  <div class="en" aria-hidden="true"><span>LET’S </span><span>TALK.</span></div>
+  <div class="l">
+    <div>
+      <h1><span>まずは状況を、</span><span>聞かせてください。</span></h1>
+      <p class="ld ph"><b>まだ何も<wbr>決まっていなくて<wbr>大丈夫です。</b>「こんなこと<wbr>聞いても<wbr>いいのかな？」<wbr>くらいの<wbr>温度感で、<wbr>お気軽にどうぞ。</p>
+    </div>
+    <ul class="fc ph">
+      <li><b>初回のご相談は無料</b>費用が<wbr>発生する前に、<wbr>必ず<wbr>お見積もりを<wbr>ご案内します。</li>
+      <li><b>2営業日以内にお返事</b>お急ぎの場合は、<wbr>その旨を<wbr>ご記載ください。</li>
+      <li><b>売り込みはしません</b>ご状況を<wbr>伺った上で、<wbr>最適な<wbr>ご提案を<wbr>いたします。</li>
+      <li><b>ご相談内容は外に出しません</b>第三者に<wbr>共有されることは<wbr>ありません。</li>
+    </ul>
+    <div class="me"><img src="images/profile.jpg" alt="" width="56" height="56"><p><b>柿沼 謙太朗</b>Prism Consulting 代表</p></div>
+  </div>
+  <div class="sh" id="sh">
+    <form id="fm" action="https://formspree.io/f/mkovdzry" method="POST">
+      <fieldset>
+        <legend class="q">どちらのご相談ですか</legend>
+        <div class="pk">
+          <label class="c"><input type="radio" name="kind" value="コンサルの相談" data-s="c" checked><i>Consulting</i><span>店づくり、人づくり</span><em></em></label>
+          <label class="a"><input type="radio" name="kind" value="AIの相談" data-s="a"><i>AI</i><span>HP・アプリ・AI活用</span><em></em></label>
+        </div>
+      </fieldset>
+      <fieldset class="b" data-t="c">
+        <legend class="q">気になっていること<small>任意・いくつでも</small></legend>
+        <div class="tp">
+          <label><input type="checkbox" name="topic" value="店の立ち上げ"><span>店の立ち上げ</span></label>
+          <label><input type="checkbox" name="topic" value="採用"><span>採用</span></label>
+          <label><input type="checkbox" name="topic" value="人材育成"><span>人材育成</span></label>
+          <label><input type="checkbox" name="topic" value="ブランドづくり"><span>ブランドづくり</span></label>
+          <label><input type="checkbox" name="topic" value="まだ決まっていない"><span>まだ決まっていない</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="b" data-t="a">
+        <legend class="q">気になっていること<small>任意・いくつでも</small></legend>
+        <div class="tp">
+          <label><input type="checkbox" name="topic" value="AI本部"><span>AI本部</span></label>
+          <label><input type="checkbox" name="topic" value="HP制作"><span>HP制作</span></label>
+          <label><input type="checkbox" name="topic" value="アプリ開発"><span>アプリ開発</span></label>
+          <label><input type="checkbox" name="topic" value="AIツールの定着"><span>AIツールの定着</span></label>
+          <label><input type="checkbox" name="topic" value="まだ決まっていない"><span>まだ決まっていない</span></label>
+        </div>
+      </fieldset>
+      <div class="b f">
+        <label class="q" for="ms">ご相談内容<small>任意</small></label>
+        <textarea id="ms" name="message" placeholder="ざっくりで大丈夫です。"></textarea>
+      </div>
+      <div class="b f g">
+        <div><label class="q" for="nm">お名前<small class="rq">必須</small></label>
+          <input id="nm" type="text" name="name" autocomplete="name" required aria-describedby="nme"><p class="er" id="nme"></p></div>
+        <div><label class="q" for="em">メールアドレス<small class="rq">必須</small></label>
+          <input id="em" type="email" name="email" autocomplete="email" required aria-describedby="eme"><p class="er" id="eme"></p></div>
+        <div class="w"><label class="q" for="co">会社名・店舗名<small>任意</small></label>
+          <input id="co" type="text" name="company" autocomplete="organization"></div>
+      </div>
+      <button class="go" id="go" type="submit"><span>無料で相談する</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <p class="er" id="fe" role="alert"></p>
+      <p class="af ph">メールでの<wbr>ご連絡も<wbr>どうぞ。<wbr> <a href="mailto:info@prism-consulting.jp">info@prism-consulting.jp</a></p>
+    </form>
+    <div class="ok ph" id="ok" hidden>
+      <h2 tabindex="-1">ありがとう<wbr>ございます。</h2>
+      <p>ご相談内容を<wbr>確認の上、<wbr>2営業日以内に<wbr>メールで<wbr>ご連絡いたします。<br>お話できることを<wbr>楽しみにしております。</p>
+      <a class="go" id="ob" href="/#consulting">トップへ戻る</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <nav aria-label="ほかのページ"><a href="profile.html">プロフィール</a><a href="experience.html">アプリ体験</a><a href="https://note.com/kakinuma_kentaro" target="_blank" rel="noopener">note ↗</a></nav>
+  <p>© 2026 Prism Consulting. All rights reserved.</p>
+</footer>
+<div id="grain" aria-hidden="true"></div>
+<script>
+{
+const PI=Math.PI,TAU=PI*2;
+function rand(a,b){return Math.random()*(b-a)+a}
+var PC_EXTRA_ICONS = (function () {
+  var PI = Math.PI, TAU = PI * 2;
+  function fillDot(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = c.strokeStyle; c.fill(); }
+  function rrect(c, x, y, w, h, r) {
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function dDart(c, s) {
+    c.save(); c.rotate(-PI / 4);
+    c.beginPath(); c.moveTo(s * .56, 0); c.lineTo(s * .36, 0); c.stroke();                 // 針
+    c.beginPath(); rrect(c, s * .06, -s * .065, s * .3, s * .13, s * .06); c.stroke();      // バレル
+    c.beginPath(); c.moveTo(s * .16, -s * .065); c.lineTo(s * .16, s * .065); c.stroke();
+    c.beginPath(); c.moveTo(s * .24, -s * .065); c.lineTo(s * .24, s * .065); c.stroke();
+    c.beginPath(); c.moveTo(s * .06, 0); c.lineTo(-s * .5, 0); c.stroke();                 // シャフト
+    c.beginPath(); c.moveTo(-s * .22, 0); c.lineTo(-s * .42, -s * .17); c.lineTo(-s * .56, -s * .17); c.lineTo(-s * .44, 0); c.stroke(); // フライト
+    c.beginPath(); c.moveTo(-s * .22, 0); c.lineTo(-s * .42, s * .17); c.lineTo(-s * .56, s * .17); c.lineTo(-s * .44, 0); c.stroke();
+    c.restore();
+  }
+  function dController(c, s) {
+    c.beginPath();
+    c.moveTo(-s * .28, -s * .2); c.lineTo(s * .28, -s * .2);
+    c.quadraticCurveTo(s * .48, -s * .2, s * .47, s * .16);
+    c.quadraticCurveTo(s * .46, s * .32, s * .35, s * .3);
+    c.quadraticCurveTo(s * .27, s * .28, s * .2, s * .12);
+    c.lineTo(-s * .2, s * .12);
+    c.quadraticCurveTo(-s * .27, s * .28, -s * .35, s * .3);
+    c.quadraticCurveTo(-s * .46, s * .32, -s * .47, s * .16);
+    c.quadraticCurveTo(-s * .48, -s * .2, -s * .28, -s * .2);
+    c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(-s * .33, -s * .03); c.lineTo(-s * .15, -s * .03); c.stroke();  // 十字キー
+    c.beginPath(); c.moveTo(-s * .24, -s * .12); c.lineTo(-s * .24, s * .06); c.stroke();
+    fillDot(c, s * .25, -s * .1, s * .035); fillDot(c, s * .33, -s * .02, s * .035);        // ボタン
+    fillDot(c, s * .17, -s * .02, s * .035); fillDot(c, s * .25, s * .06, s * .035);
+  }
+  function dDumbbell(c, s) {
+    c.beginPath(); c.moveTo(-s * .3, 0); c.lineTo(s * .3, 0); c.stroke();
+    c.beginPath(); rrect(c, -s * .4, -s * .22, s * .1, s * .44, s * .03); c.stroke();
+    c.beginPath(); rrect(c, s * .3, -s * .22, s * .1, s * .44, s * .03); c.stroke();
+    c.beginPath(); rrect(c, -s * .49, -s * .14, s * .09, s * .28, s * .03); c.stroke();
+    c.beginPath(); rrect(c, s * .4, -s * .14, s * .09, s * .28, s * .03); c.stroke();
+  }
+  function dBook(c, s) {
+    c.beginPath();
+    c.moveTo(0, -s * .2); c.quadraticCurveTo(-s * .2, -s * .32, -s * .46, -s * .26);
+    c.lineTo(-s * .46, s * .24); c.quadraticCurveTo(-s * .2, s * .18, 0, s * .3); c.stroke();
+    c.beginPath();
+    c.moveTo(0, -s * .2); c.quadraticCurveTo(s * .2, -s * .32, s * .46, -s * .26);
+    c.lineTo(s * .46, s * .24); c.quadraticCurveTo(s * .2, s * .18, 0, s * .3); c.stroke();
+    c.beginPath(); c.moveTo(0, -s * .2); c.lineTo(0, s * .3); c.stroke();
+    c.beginPath(); c.moveTo(-s * .36, -s * .12); c.quadraticCurveTo(-s * .22, -s * .16, -s * .1, -s * .1); c.stroke();
+    c.beginPath(); c.moveTo(-s * .36, s * .0); c.quadraticCurveTo(-s * .22, -s * .04, -s * .1, s * .02); c.stroke();
+    c.beginPath(); c.moveTo(s * .36, -s * .12); c.quadraticCurveTo(s * .22, -s * .16, s * .1, -s * .1); c.stroke();
+    c.beginPath(); c.moveTo(s * .36, s * .0); c.quadraticCurveTo(s * .22, -s * .04, s * .1, s * .02); c.stroke();
+  }
+  function dApple(c, s) {
+    c.beginPath();
+    c.moveTo(0, -s * .2);
+    c.bezierCurveTo(-s * .16, -s * .33, -s * .46, -s * .26, -s * .4, s * .06);
+    c.bezierCurveTo(-s * .36, s * .32, -s * .16, s * .46, 0, s * .37);
+    c.bezierCurveTo(s * .16, s * .46, s * .36, s * .32, s * .4, s * .06);
+    c.bezierCurveTo(s * .46, -s * .26, s * .16, -s * .33, 0, -s * .2);
+    c.stroke();
+    c.beginPath(); c.moveTo(0, -s * .2); c.quadraticCurveTo(-s * .02, -s * .33, s * .05, -s * .43); c.stroke(); // 軸
+    c.beginPath(); c.ellipse(s * .17, -s * .36, s * .11, s * .05, -.5, 0, TAU); c.stroke();                   // 葉
+  }
+  function dSprout(c, s) {
+    c.beginPath(); c.moveTo(0, s * .42); c.quadraticCurveTo(s * .03, s * .18, 0, -s * .04); c.stroke();
+    c.beginPath(); c.moveTo(0, -s * .02); c.quadraticCurveTo(-s * .1, -s * .3, -s * .42, -s * .26);
+    c.quadraticCurveTo(-s * .36, s * .02, 0, -s * .02); c.stroke();
+    c.beginPath(); c.moveTo(0, -s * .06); c.quadraticCurveTo(s * .08, -s * .4, s * .44, -s * .38);
+    c.quadraticCurveTo(s * .42, -s * .04, 0, -s * .06); c.stroke();
+    c.beginPath(); c.moveTo(-s * .06, -s * .06); c.lineTo(-s * .26, -s * .18); c.stroke();
+    c.beginPath(); c.moveTo(s * .06, -s * .1); c.lineTo(s * .28, -s * .26); c.stroke();
+    c.beginPath(); c.moveTo(-s * .2, s * .42); c.lineTo(s * .2, s * .42); c.stroke();
+  }
+  function dThermometer(c, s) {
+    var tw = s * .08, br = s * .15, by = s * .27, ty = by - Math.sqrt(br * br - tw * tw);
+    var a = Math.atan2(ty - by, tw), b = Math.atan2(ty - by, -tw);
+    c.beginPath();
+    c.moveTo(-tw, ty); c.lineTo(-tw, -s * .32); c.arc(0, -s * .32, tw, PI, 0); c.lineTo(tw, ty);
+    c.arc(0, by, br, a, b + TAU); c.closePath(); c.stroke();
+    fillDot(c, 0, by, br * .5);
+    c.beginPath(); c.moveTo(0, by); c.lineTo(0, -s * .12); c.stroke();
+    for (var i = 0; i < 4; i++) { var y = -s * .3 + i * s * .12; c.beginPath(); c.moveTo(s * .14, y); c.lineTo(s * (i % 2 ? .2 : .25), y); c.stroke(); }
+  }
+  function dScroll(c, s) {
+    c.beginPath(); rrect(c, -s * .44, -s * .3, s * .12, s * .6, s * .05); c.stroke();
+    c.beginPath(); rrect(c, s * .32, -s * .3, s * .12, s * .6, s * .05); c.stroke();
+    c.beginPath(); c.moveTo(-s * .32, -s * .22); c.lineTo(s * .32, -s * .22); c.stroke();
+    c.beginPath(); c.moveTo(-s * .32, s * .22); c.lineTo(s * .32, s * .22); c.stroke();
+    c.beginPath(); c.moveTo(-s * .2, -s * .08); c.lineTo(s * .2, -s * .08); c.stroke();
+    c.beginPath(); c.moveTo(-s * .2, s * .07); c.lineTo(s * .1, s * .07); c.stroke();
+  }
+  function dShaker(c, s) {
+    c.beginPath(); c.moveTo(-s * .2, -s * .02); c.lineTo(-s * .15, s * .42); c.lineTo(s * .15, s * .42); c.lineTo(s * .2, -s * .02); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(-s * .19, -s * .02); c.lineTo(-s * .14, -s * .18); c.lineTo(s * .14, -s * .18); c.lineTo(s * .19, -s * .02); c.stroke();
+    c.beginPath(); c.moveTo(-s * .09, -s * .18); c.lineTo(-s * .07, -s * .3); c.quadraticCurveTo(0, -s * .37, s * .07, -s * .3); c.lineTo(s * .09, -s * .18); c.stroke();
+    c.beginPath(); c.moveTo(-s * .36, -s * .14); c.lineTo(-s * .3, -s * .04); c.stroke();     // 振っている線
+    c.beginPath(); c.moveTo(-s * .4, s * .02); c.lineTo(-s * .31, s * .08); c.stroke();
+    c.beginPath(); c.moveTo(s * .36, -s * .14); c.lineTo(s * .3, -s * .04); c.stroke();
+    c.beginPath(); c.moveTo(s * .4, s * .02); c.lineTo(s * .31, s * .08); c.stroke();
+  }
+  function dYakitori(c, s) {
+    c.save(); c.rotate(-PI / 4);
+    var x = -s * .24, gap = s * .035;
+    c.beginPath(); c.moveTo(-s * .58, 0); c.lineTo(x, 0); c.stroke();                       // 持ち手
+    var parts = [[.17, .27, 1], [.07, .15, 0], [.17, .27, 1], [.07, .15, 0], [.16, .25, 1]];
+    for (var i = 0; i < parts.length; i++) {
+      var w = s * parts[i][0], h = s * parts[i][1];
+      c.beginPath(); rrect(c, x, -h / 2, w, h, parts[i][2] ? s * .07 : s * .02); c.stroke(); // 肉・ねぎ
+      if (!parts[i][2]) { c.beginPath(); c.moveTo(x + w / 2, -h / 2 + s * .03); c.lineTo(x + w / 2, h / 2 - s * .03); c.stroke(); }
+      x += w;
+      var end = i < parts.length - 1 ? x + gap : x + s * .07;                                 // 串（すき間と先）
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(end, 0); c.stroke();
+      x += gap;
+    }
+    c.restore();
+  }
+  function dFryingPan(c, s) {
+    c.beginPath(); c.moveTo(-s * .48, s * .04); c.lineTo(s * .14, s * .04);
+    c.quadraticCurveTo(s * .12, s * .24, -s * .06, s * .24); c.lineTo(-s * .28, s * .24);
+    c.quadraticCurveTo(-s * .46, s * .24, -s * .48, s * .04); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(s * .13, s * .08); c.lineTo(s * .48, -s * .06); c.stroke();     // 柄
+    for (var i = 0; i < 3; i++) {                                                            // 湯気
+      var x = -s * .3 + i * s * .14;
+      c.beginPath(); c.moveTo(x, -s * .06); c.bezierCurveTo(x - s * .07, -s * .16, x + s * .07, -s * .24, x, -s * .36); c.stroke();
+    }
+  }
+  function dCode(c, s) {
+    c.beginPath(); c.moveTo(-s * .18, -s * .22); c.lineTo(-s * .42, 0); c.lineTo(-s * .18, s * .22); c.stroke();
+    c.beginPath(); c.moveTo(s * .18, -s * .22); c.lineTo(s * .42, 0); c.lineTo(s * .18, s * .22); c.stroke();
+    c.beginPath(); c.moveTo(s * .08, -s * .32); c.lineTo(-s * .08, s * .32); c.stroke();
+  }
+  function dFountainPen(c, s) {
+    c.save(); c.rotate(-PI / 4);
+    c.beginPath(); rrect(c, -s * .56, -s * .09, s * .66, s * .18, s * .08); c.stroke();      // 軸
+    c.beginPath(); c.moveTo(-s * .14, -s * .09); c.lineTo(-s * .14, s * .09); c.stroke();      // キャップの境目
+    c.beginPath(); c.moveTo(-s * .48, -s * .09); c.lineTo(-s * .48, -s * .15); c.lineTo(-s * .22, -s * .15); c.lineTo(-s * .2, -s * .09); c.stroke(); // クリップ
+    c.beginPath(); c.moveTo(s * .1, -s * .07); c.quadraticCurveTo(s * .3, -s * .06, s * .52, 0);
+    c.quadraticCurveTo(s * .3, s * .06, s * .1, s * .07); c.stroke();                          // ペン先
+    c.beginPath(); c.moveTo(s * .3, 0); c.lineTo(s * .48, 0); c.stroke();
+    fillDot(c, s * .25, 0, s * .025);
+    c.restore();
+  }
+  function dChartUp(c, s) {
+    c.beginPath(); c.moveTo(-s * .4, s * .4); c.lineTo(-s * .4, -s * .4); c.stroke();
+    c.beginPath(); c.moveTo(-s * .4, s * .4); c.lineTo(s * .4, s * .4); c.stroke();
+    var bars = [.3, .5, .4, .7, .9];
+    for (var i = 0; i < bars.length; i++) { var bx = -s * .3 + i * s * .17; c.beginPath(); c.moveTo(bx, s * .4); c.lineTo(bx, s * .4 - bars[i] * s * .7); c.stroke(); }
+    c.beginPath(); c.moveTo(-s * .25, s * .15); c.lineTo(s * .25, -s * .3); c.stroke();
+    c.beginPath(); c.moveTo(s * .12, -s * .3); c.lineTo(s * .25, -s * .3); c.lineTo(s * .25, -s * .17); c.stroke();
+  }
+  function dLightbulb(c, s) {
+    c.beginPath();
+    c.arc(0, -s * .12, s * .25, PI * 1.15, -PI * .15);
+    c.quadraticCurveTo(s * .15, s * .2, s * .1, s * .28); c.lineTo(-s * .1, s * .28);
+    c.quadraticCurveTo(-s * .15, s * .2, -s * .22, s * .08); c.stroke();
+    c.beginPath(); c.moveTo(-s * .1, s * .32); c.lineTo(s * .1, s * .32); c.stroke();
+    c.beginPath(); c.moveTo(-s * .08, s * .38); c.lineTo(s * .08, s * .38); c.stroke();
+    for (var i = 0; i < 5; i++) { var a = -PI * .7 + i * (PI * 1.4 / 4); c.beginPath(); c.moveTo(Math.cos(a) * s * .3, Math.sin(a) * s * .3 - s * .12); c.lineTo(Math.cos(a) * s * .4, Math.sin(a) * s * .4 - s * .12); c.stroke(); }
+  }
+  return {
+    all: [dDart, dController, dDumbbell, dBook, dApple, dSprout, dThermometer, dScroll, dShaker, dYakitori, dFryingPan, dCode, dFountainPen],
+    loaderOnly: [dChartUp, dLightbulb],
+    names: ['ダーツの矢', 'コントローラー', 'ダンベル', '開いた本', 'りんご', '双葉', '温度計', '巻物', 'シェイカー', '焼き鳥', 'フライパン', 'コード', '万年筆', 'グラフ（既存）', '電球（既存）']
+  };
+})();
+function drawWineGlass(ctx, s) {
+  var h = s * 0.9;
+  ctx.beginPath();
+  ctx.moveTo(-s*0.35, -h*0.5);
+  ctx.quadraticCurveTo(-s*0.35, -h*0.05, 0, h*0.05);
+  ctx.quadraticCurveTo(s*0.35, -h*0.05, s*0.35, -h*0.5);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, h*0.05); ctx.lineTo(0, h*0.4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.25, h*0.4); ctx.lineTo(s*0.25, h*0.4); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-s*0.25, -h*0.2);
+  ctx.quadraticCurveTo(0, -h*0.12, s*0.25, -h*0.2);
+  ctx.stroke();
+}
+function drawForkKnife(ctx, s) {
+  ctx.beginPath(); ctx.moveTo(-s*0.3, -s*0.5); ctx.lineTo(-s*0.3, s*0.5); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.2, -s*0.5); ctx.lineTo(-s*0.2, -s*0.1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.4, -s*0.5); ctx.lineTo(-s*0.4, -s*0.1); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-s*0.4, -s*0.1);
+  ctx.quadraticCurveTo(-s*0.3, 0, -s*0.2, -s*0.1);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s*0.3, -s*0.5); ctx.lineTo(s*0.3, s*0.5); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(s*0.3, -s*0.5);
+  ctx.quadraticCurveTo(s*0.5, -s*0.2, s*0.3, s*0.1);
+  ctx.stroke();
+}
+function drawCoffee(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(-s*0.35, -s*0.15);
+  ctx.lineTo(-s*0.28, s*0.35);
+  ctx.lineTo(s*0.28, s*0.35);
+  ctx.lineTo(s*0.35, -s*0.15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(s*0.4, s*0.1, s*0.15, -PI*0.4, PI*0.4);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-s*0.1, -s*0.2);
+  ctx.quadraticCurveTo(-s*0.15, -s*0.38, -s*0.05, -s*0.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(s*0.1, -s*0.2);
+  ctx.quadraticCurveTo(s*0.15, -s*0.38, s*0.05, -s*0.5);
+  ctx.stroke();
+}
+function drawPlate(ctx, s) {
+  ctx.beginPath(); ctx.ellipse(0, 0, s*0.5, s*0.2, 0, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, s*0.3, s*0.12, 0, 0, TAU); ctx.stroke();
+}
+function drawGear(ctx, s) {
+  var teeth = 8, inner = s*0.28, outer = s*0.45;
+  ctx.beginPath();
+  for (var i = 0; i < teeth; i++) {
+    var a1 = (i / teeth) * TAU;
+    var a2 = ((i + 0.35) / teeth) * TAU;
+    var a3 = ((i + 0.5) / teeth) * TAU;
+    var a4 = ((i + 0.85) / teeth) * TAU;
+    ctx.lineTo(Math.cos(a1)*inner, Math.sin(a1)*inner);
+    ctx.lineTo(Math.cos(a2)*outer, Math.sin(a2)*outer);
+    ctx.lineTo(Math.cos(a3)*outer, Math.sin(a3)*outer);
+    ctx.lineTo(Math.cos(a4)*inner, Math.sin(a4)*inner);
+  }
+  ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, s*0.12, 0, TAU); ctx.stroke();
+}
+function drawChartUp(ctx, s) {
+  ctx.beginPath(); ctx.moveTo(-s*0.4, s*0.4); ctx.lineTo(-s*0.4, -s*0.4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.4, s*0.4); ctx.lineTo(s*0.4, s*0.4); ctx.stroke();
+  var bars = [0.3, 0.5, 0.4, 0.7, 0.9];
+  var bw = s*0.12;
+  for (var i = 0; i < bars.length; i++) {
+    var bx = -s*0.3 + i*s*0.17;
+    var bh = bars[i] * s*0.7;
+    ctx.beginPath();
+    ctx.moveTo(bx, s*0.4);
+    ctx.lineTo(bx, s*0.4 - bh);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(-s*0.25, s*0.15);
+  ctx.lineTo(s*0.25, -s*0.3);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(s*0.12, -s*0.3);
+  ctx.lineTo(s*0.25, -s*0.3);
+  ctx.lineTo(s*0.25, -s*0.17);
+  ctx.stroke();
+}
+function drawCloud(ctx, s) {
+  ctx.beginPath();
+  ctx.arc(-s*0.15, 0, s*0.25, PI*0.7, PI*1.9);
+  ctx.arc(s*0.15, -s*0.08, s*0.22, PI*1.1, PI*0.2);
+  ctx.arc(s*0.18, s*0.12, s*0.16, -PI*0.3, PI*0.1);
+  ctx.lineTo(-s*0.35, s*0.18);
+  ctx.closePath();
+  ctx.stroke();
+}
+function drawNetwork(ctx, s) {
+  var nodes = [
+    {x:0, y:-s*0.35}, {x:s*0.35, y:0}, {x:0, y:s*0.35},
+    {x:-s*0.35, y:0}, {x:0, y:0}
+  ];
+  for (var i = 0; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[4].x, nodes[4].y); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(nodes[0].x, nodes[0].y); ctx.lineTo(nodes[1].x, nodes[1].y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(nodes[2].x, nodes[2].y); ctx.lineTo(nodes[3].x, nodes[3].y); ctx.stroke();
+  for (var i = 0; i < nodes.length; i++) {
+    ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, s*0.06, 0, TAU);
+    ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+  }
+}
+function drawBrain(ctx, s) {
+  ctx.beginPath();
+  ctx.arc(-s*0.12, -s*0.08, s*0.25, PI*0.5, PI*1.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(s*0.12, -s*0.08, s*0.25, -PI*0.5, PI*0.5);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -s*0.33); ctx.lineTo(0, s*0.35); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.2, s*0.05); ctx.lineTo(s*0.2, s*0.05); ctx.stroke();
+  var pts = [[0,-s*0.15],[0,s*0.15],[-s*0.15,s*0.05],[s*0.15,s*0.05]];
+  for (var i = 0; i < pts.length; i++) {
+    ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], s*0.04, 0, TAU); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+  }
+}
+function drawLightbulb(ctx, s) {
+  ctx.beginPath();
+  ctx.arc(0, -s*0.12, s*0.25, PI*1.15, -PI*0.15);
+  ctx.quadraticCurveTo(s*0.15, s*0.2, s*0.1, s*0.28);
+  ctx.lineTo(-s*0.1, s*0.28);
+  ctx.quadraticCurveTo(-s*0.15, s*0.2, -s*0.22, s*0.08);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.1, s*0.32); ctx.lineTo(s*0.1, s*0.32); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.08, s*0.38); ctx.lineTo(s*0.08, s*0.38); ctx.stroke();
+  for (var i = 0; i < 5; i++) {
+    var a = -PI*0.7 + i * (PI*1.4/4);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*s*0.3, Math.sin(a)*s*0.3 - s*0.12);
+    ctx.lineTo(Math.cos(a)*s*0.4, Math.sin(a)*s*0.4 - s*0.12);
+    ctx.stroke();
+  }
+}
+function drawRobot(ctx, s) {
+  ctx.strokeRect(-s*0.25, -s*0.35, s*0.5, s*0.35);
+  ctx.beginPath(); ctx.arc(-s*0.1, -s*0.2, s*0.06, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(s*0.1, -s*0.2, s*0.06, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -s*0.35); ctx.lineTo(0, -s*0.48); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -s*0.48, s*0.04, 0, TAU); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+  ctx.strokeRect(-s*0.2, 0.02*s, s*0.4, s*0.35);
+  ctx.beginPath(); ctx.moveTo(-s*0.2, s*0.1); ctx.lineTo(-s*0.35, s*0.25); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s*0.2, s*0.1); ctx.lineTo(s*0.35, s*0.25); ctx.stroke();
+}
+function drawSparkle(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.45);
+  ctx.quadraticCurveTo(s*0.05, -s*0.05, s*0.45, 0);
+  ctx.quadraticCurveTo(s*0.05, s*0.05, 0, s*0.45);
+  ctx.quadraticCurveTo(-s*0.05, s*0.05, -s*0.45, 0);
+  ctx.quadraticCurveTo(-s*0.05, -s*0.05, 0, -s*0.45);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.15);
+  ctx.lineTo(s*0.15, 0);
+  ctx.lineTo(0, s*0.15);
+  ctx.lineTo(-s*0.15, 0);
+  ctx.closePath();
+  ctx.stroke();
+}
+function drawBeerGlass(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(-s*0.3, -s*0.4);
+  ctx.lineTo(-s*0.28, s*0.42);
+  ctx.lineTo(s*0.28, s*0.42);
+  ctx.lineTo(s*0.3, -s*0.4);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(s*0.3, -s*0.2);
+  ctx.quadraticCurveTo(s*0.52, -s*0.15, s*0.52, s*0.08);
+  ctx.quadraticCurveTo(s*0.52, s*0.28, s*0.3, s*0.25);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-s*0.3, -s*0.4);
+  ctx.quadraticCurveTo(-s*0.15, -s*0.55, 0, -s*0.45);
+  ctx.quadraticCurveTo(s*0.15, -s*0.55, s*0.3, -s*0.4);
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(-s*0.08, s*0.05, s*0.04, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(s*0.1, s*0.18, s*0.035, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-s*0.12, s*0.28, s*0.03, 0, TAU); ctx.stroke();
+}
+function drawWifi(ctx, s) {
+  for (var i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.arc(0, s*0.15, s*0.15*i, -PI*0.8, -PI*0.2);
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(0, s*0.15, s*0.05, 0, TAU);
+  ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+}
+function drawMicrophone(ctx, s) {
+  ctx.beginPath();
+  ctx.arc(0, -s*0.18, s*0.2, PI, TAU);
+  ctx.lineTo(s*0.2, s*0.05);
+  ctx.arc(0, s*0.05, s*0.2, 0, PI);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.18, -s*0.1); ctx.lineTo(s*0.18, -s*0.1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.15, -s*0.22); ctx.lineTo(s*0.15, -s*0.22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, s*0.25); ctx.lineTo(0, s*0.45); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.15, s*0.45); ctx.lineTo(s*0.15, s*0.45); ctx.stroke();
+}
+function drawFileIcon(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(-s*0.3, -s*0.45);
+  ctx.lineTo(s*0.1, -s*0.45);
+  ctx.lineTo(s*0.3, -s*0.25);
+  ctx.lineTo(s*0.3, s*0.45);
+  ctx.lineTo(-s*0.3, s*0.45);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(s*0.1, -s*0.45);
+  ctx.lineTo(s*0.1, -s*0.25);
+  ctx.lineTo(s*0.3, -s*0.25);
+  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.15, -s*0.05); ctx.lineTo(s*0.15, -s*0.05); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.15, s*0.1); ctx.lineTo(s*0.15, s*0.1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s*0.15, s*0.25); ctx.lineTo(s*0.05, s*0.25); ctx.stroke();
+}
+function drawHops(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.45);
+  ctx.quadraticCurveTo(s*0.15, -s*0.3, s*0.12, -s*0.15);
+  ctx.quadraticCurveTo(s*0.05, 0, 0, s*0.05);
+  ctx.quadraticCurveTo(-s*0.05, 0, -s*0.12, -s*0.15);
+  ctx.quadraticCurveTo(-s*0.15, -s*0.3, 0, -s*0.45);
+  ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-s*0.22, -s*0.15, s*0.14, s*0.09, -0.3, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(s*0.22, -s*0.15, s*0.14, s*0.09, 0.3, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-s*0.18, s*0.05, s*0.12, s*0.08, -0.5, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(s*0.18, s*0.05, s*0.12, s*0.08, 0.5, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, s*0.05); ctx.lineTo(0, s*0.4); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, s*0.25);
+  ctx.quadraticCurveTo(s*0.15, s*0.18, s*0.2, s*0.25);
+  ctx.stroke();
+}
+function drawBarley(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, s*0.5);
+  ctx.quadraticCurveTo(-s*0.03, 0, s*0.02, -s*0.45);
+  ctx.stroke();
+  var grains = [
+    {y:-s*0.38, side:1}, {y:-s*0.28, side:-1},
+    {y:-s*0.18, side:1}, {y:-s*0.08, side:-1},
+    {y:s*0.02, side:1}, {y:s*0.12, side:-1}
+  ];
+  for (var i = 0; i < grains.length; i++) {
+    var g = grains[i];
+    ctx.beginPath();
+    ctx.ellipse(g.side*s*0.12, g.y, s*0.1, s*0.045, g.side*0.4, 0, TAU);
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(s*0.02, -s*0.45); ctx.lineTo(s*0.12, -s*0.55); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(s*0.02, -s*0.45); ctx.lineTo(-s*0.08, -s*0.56); ctx.stroke();
+}
+function drawStar(ctx, s) {
+  var spikes = 5, outerR = s*0.45, innerR = s*0.18;
+  ctx.beginPath();
+  for (var i = 0; i < spikes * 2; i++) {
+    var r = i % 2 === 0 ? outerR : innerR;
+    var a = (i * PI / spikes) - PI/2;
+    if (i === 0) ctx.moveTo(Math.cos(a)*r, Math.sin(a)*r);
+    else ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+  }
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, s*0.1, 0, TAU); ctx.stroke();
+}
+function drawStrawberry(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.2);
+  ctx.quadraticCurveTo(s*0.35, -s*0.1, s*0.3, s*0.2);
+  ctx.quadraticCurveTo(s*0.15, s*0.48, 0, s*0.5);
+  ctx.quadraticCurveTo(-s*0.15, s*0.48, -s*0.3, s*0.2);
+  ctx.quadraticCurveTo(-s*0.35, -s*0.1, 0, -s*0.2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.2);
+  ctx.quadraticCurveTo(-s*0.2, -s*0.38, -s*0.28, -s*0.28);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.2);
+  ctx.quadraticCurveTo(s*0.2, -s*0.38, s*0.28, -s*0.28);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.2);
+  ctx.lineTo(0, -s*0.42);
+  ctx.stroke();
+  ctx.beginPath(); ctx.arc(-s*0.08, s*0.05, s*0.025, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(s*0.1, s*0.12, s*0.025, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-s*0.05, s*0.28, s*0.025, 0, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.arc(s*0.08, s*0.32, s*0.025, 0, TAU); ctx.stroke();
+}
+function drawStrawberryReal(ctx, s) {
+  ctx.beginPath();
+  ctx.moveTo(0, -s*0.25);
+  ctx.bezierCurveTo(s*0.2, -s*0.32, s*0.42, -s*0.18, s*0.38, s*0.02);
+  ctx.bezierCurveTo(s*0.34, s*0.2, s*0.18, s*0.42, 0, s*0.5);
+  ctx.bezierCurveTo(-s*0.18, s*0.42, -s*0.34, s*0.2, -s*0.38, s*0.02);
+  ctx.bezierCurveTo(-s*0.42, -s*0.18, -s*0.2, -s*0.32, 0, -s*0.25);
+  ctx.stroke();
+  var leaves = [
+    [-s*0.28, -s*0.42], [s*0.28, -s*0.42],
+    [-s*0.38, -s*0.3], [s*0.38, -s*0.3],
+    [0, -s*0.5]
+  ];
+  for (var i = 0; i < leaves.length; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.25);
+    ctx.quadraticCurveTo(leaves[i][0]*0.5, leaves[i][1]*0.85, leaves[i][0], leaves[i][1]);
+    ctx.stroke();
+  }
+  var seeds = [
+    [-s*0.15, -s*0.08], [s*0.05, -s*0.1], [s*0.22, -s*0.02],
+    [-s*0.22, s*0.08], [-s*0.02, s*0.06], [s*0.15, s*0.12],
+    [-s*0.12, s*0.22], [s*0.08, s*0.25],
+    [-s*0.05, s*0.36], [s*0.02, s*0.15]
+  ];
+  for (var i = 0; i < seeds.length; i++) {
+    ctx.beginPath();
+    ctx.ellipse(seeds[i][0], seeds[i][1], s*0.025, s*0.018, 0.3, 0, TAU);
+    ctx.stroke();
+  }
+}
+function drawClaude(ctx, s) {
+  var rays = 6;
+  for (var i = 0; i < rays; i++) {
+    ctx.save();
+    ctx.rotate((TAU / rays) * i);
+    ctx.beginPath();
+    ctx.moveTo(0, -s*0.08);
+    ctx.lineTo(0, -s*0.38);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, -s*0.38, s*0.06, 0, TAU);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, s*0.1, 0, TAU);
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.fill();
+}
+function drawChatGPT(ctx, s) {
+  var petals = 5;
+  var r = s * 0.32;
+  for (var i = 0; i < petals; i++) {
+    ctx.save();
+    ctx.rotate((TAU / petals) * i);
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.5, r * 0.42, Math.PI * 0.15, Math.PI * 0.85);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -r * 0.72);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, s*0.05, 0, TAU);
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.fill();
+}
+function drawGemini(ctx, s) {
+  var ox = -s*0.12;
+  ctx.beginPath();
+  ctx.moveTo(ox, -s*0.38);
+  ctx.quadraticCurveTo(ox + s*0.04, -s*0.04, ox + s*0.32, 0);
+  ctx.quadraticCurveTo(ox + s*0.04, s*0.04, ox, s*0.38);
+  ctx.quadraticCurveTo(ox - s*0.04, s*0.04, ox - s*0.32, 0);
+  ctx.quadraticCurveTo(ox - s*0.04, -s*0.04, ox, -s*0.38);
+  ctx.stroke();
+  var ox2 = s*0.12;
+  var sc = 0.72;
+  ctx.beginPath();
+  ctx.moveTo(ox2, -s*0.38*sc);
+  ctx.quadraticCurveTo(ox2 + s*0.04*sc, -s*0.04*sc, ox2 + s*0.32*sc, 0);
+  ctx.quadraticCurveTo(ox2 + s*0.04*sc, s*0.04*sc, ox2, s*0.38*sc);
+  ctx.quadraticCurveTo(ox2 - s*0.04*sc, s*0.04*sc, ox2 - s*0.32*sc, 0);
+  ctx.quadraticCurveTo(ox2 - s*0.04*sc, -s*0.04*sc, ox2, -s*0.38*sc);
+  ctx.stroke();
+}
+var iconDrawers = [
+  drawWineGlass, drawForkKnife, drawCoffee, drawPlate, drawBeerGlass, drawHops, drawBarley, drawStrawberry, drawStrawberryReal,
+  drawStar, drawStar, drawStar,
+  drawGear, drawChartUp, drawCloud, drawNetwork, drawWifi, drawFileIcon,
+  drawBrain, drawLightbulb, drawRobot, drawSparkle,
+  drawClaude, drawChatGPT, drawGemini,
+  drawMicrophone
+];
+iconDrawers = iconDrawers.concat(PC_EXTRA_ICONS.all);
+const $=i=>document.getElementById(i),body=document.body,fm=$('fm'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const kinds=[...fm.querySelectorAll('[name=kind]')],sets=[...fm.querySelectorAll('[data-t]')];
+let S='c',cur=1,from=1,t0=-1; 
+function world(s,now){S=s;body.dataset.s=s;
+  for(const k of kinds)k.checked=k.dataset.s===s;
+  for(const f of sets){f.hidden=f.dataset.t!==s;f.disabled=f.hidden} 
+  $('bk').href=$('ob').href=s==='a'?'/#ai':'/#consulting';
+  if(now||still){cur=s==='a'?0:1;t0=-1}else{from=cur;t0=performance.now()}}
+for(const k of kinds)k.addEventListener('change',()=>{world(k.dataset.s);
+  try{history.replaceState(null,'',k.dataset.s==='a'?'#ai':'#consulting')}catch(e){}});
+function first(){if(location.hash==='#ai')return'a';if(location.hash==='#consulting')return'c';
+  try{const p=JSON.parse(sessionStorage.getItem('pcS')||'null');if(p&&p.s==='a')return'a'}catch(e){}return'c'}
+world(first(),true);
+addEventListener('hashchange',()=>world(first()));
+const nm=$('nm'),em=$('em'),go=$('go'),fe=$('fe'),lab=go.querySelector('span');
+fm.noValidate=true; 
+const say={nm:()=>nm.value.trim()?'':'お名前を入れてください。',
+  em:()=>!em.value.trim()?'メールアドレスを入れてください。':em.validity.valid&&/@[^@\s]+\.[^@\s.]+$/.test(em.value.trim())?'':'メールアドレスの形を確かめてください。'};
+function check(el){const m=say[el.id]();el.parentNode.classList.toggle('bad',!!m);el.setAttribute('aria-invalid',!!m);if(m)$(el.id+'e').textContent=m;return!m}
+for(const el of [nm,em]){el.addEventListener('input',()=>{if(el.parentNode.classList.contains('bad'))check(el)})}
+let busy=false;
+fm.addEventListener('submit',async ev=>{ev.preventDefault();if(busy)return;
+  const bad=[nm,em].filter(el=>!check(el));if(bad.length){bad[0].focus();return}
+  const fd=new FormData(fm);fd.set('topic',fd.getAll('topic').join('、')||'（選択なし）');
+  busy=true;go.disabled=true;lab.textContent='送っています…';fe.classList.remove('on');fe.textContent='';
+  let ok=false;try{ok=await send(fd)}catch(e){}
+  busy=false;go.disabled=false;lab.textContent='無料で相談する';
+  if(ok){fm.hidden=true;$('ok').hidden=false;fm.reset();const y=$('sh').getBoundingClientRect().top;if(y<70)scrollTo({top:scrollY+y-84,behavior:still?'auto':'smooth'});$('ok').querySelector('h2').focus({preventScroll:true})}
+  else{fe.innerHTML='送信できませんでした。入力した内容は残っています。もう一度お試しいただくか、<a href="mailto:info@prism-consulting.jp">info@prism-consulting.jp</a> へご連絡ください。';fe.classList.add('on');go.focus({preventScroll:true});fe.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}});
+async function send(fd){const ac=new AbortController();setTimeout(()=>ac.abort(),30000);return(await fetch(fm.action,{method:'POST',body:fd,signal:ac.signal,headers:{Accept:'application/json'}})).ok}
+const cv=$('cv'),ctx=cv.getContext('2d'),ai=$('ai'),COL=['91,155,213','139,108,192','232,168,76','217,112,112','77,171,148'];
+let W=0,H=0,last=0,qn=0,quiet=[],icons=[];
+const qE=[...document.querySelectorAll('h1,.ld,.fc,.me,#hd a,footer nav,footer p')];
+function size(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;
+  for(const o of icons){o.x*=w/W;o.y*=h/H}W=w;H=h;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+for(let i=0,n=W<700?16:38;i<n;i++)icons.push({x:rand(0,W),y:rand(0,H),vx:rand(-.2,.2),vy:rand(-.18,.18),s:rand(22,48),d:iconDrawers[Math.floor(rand(0,iconDrawers.length))],c:COL[i%5],a:rand(.2,.45),r:rand(0,TAU),vr:rand(-.002,.002),w:rand(1.2,2.2),q:1});
+function draw(paper,bx){ctx.save();ctx.beginPath();ctx.rect(paper?0:bx,0,paper?bx:W-bx,H);ctx.clip();ctx.lineCap=ctx.lineJoin='round';
+  const m=W<700?.55:1;
+  if(!paper){ctx.lineWidth=.8;for(let i=0;i<icons.length;i++)for(let j=i+1;j<icons.length;j++){const a=icons[i],b=icons[j],d=Math.hypot(a.x-b.x,a.y-b.y),g=a.s*.55+4,h=b.s*.55+4;if(d>190||d<g+h+8)continue;
+    const ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;ctx.beginPath();ctx.moveTo(a.x+ux*g,a.y+uy*g);ctx.lineTo(b.x-ux*h,b.y-uy*h);ctx.strokeStyle='rgba(255,255,255,'+Math.sqrt(1-d/190)*.4*m*Math.min(a.q,b.q)+')';ctx.stroke()}}
+  for(const o of icons){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.r);ctx.lineWidth=o.w;
+    ctx.strokeStyle=ctx.fillStyle='rgba('+(paper?o.c:'255,255,255')+','+(paper?o.a:o.a*1.3+.15)*m*o.q+')';o.d(ctx,o.s);ctx.restore()}
+  ctx.restore()}
+function frame(now){const dt=Math.min((now-last)/16.7||1,3);last=now;
+  if(t0>=0){const p=Math.min(1,(now-t0)/900),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,goal=S==='a'?0:1;cur=from+(goal-from)*Math.max(0,e);if(p>=1){cur=goal;t0=-1}}
+  if(qn--<=0){qn=10;quiet=[];for(const el of qE){const b=el.getBoundingClientRect();if(b.width&&b.bottom>-60&&b.top<H+60)quiet.push(b)}}
+  for(const o of icons){if(!still){o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;if(o.x<-60)o.x=W+60;if(o.x>W+60)o.x=-60;if(o.y<-60)o.y=H+60;if(o.y>H+60)o.y=-60}
+    let k=1;for(const b of quiet)k=Math.min(k,Math.hypot(Math.max(b.left-o.x,0,o.x-b.right),Math.max(b.top-o.y,0,o.y-b.bottom))/70);o.q=.12+.88*k*k*(3-2*k)}
+  const bx=cur*W;ai.style.clipPath='inset(0 0 0 '+(cur*100).toFixed(2)+'%)';
+  ctx.clearRect(0,0,W,H);if(cur>0)draw(true,bx);if(cur<1)draw(false,bx);
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const hd=$('hd'),sc=()=>hd.classList.toggle('on',scrollY>8);addEventListener('scroll',sc,{passive:true});sc();
+}
+</script>
+</body>
+</html>
